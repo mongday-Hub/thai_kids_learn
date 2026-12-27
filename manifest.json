@@ -1,25 +1,24 @@
 {
-  "name": "เก่งภาษาไทย — เรียนภาษาไทยสำหรับเด็ก",
   "short_name": "เก่งภาษาไทย",
-  "description": "แอปเรียนพยัญชนะ สระ และการสะกดคำภาษาไทยสำหรับเด็ก ใช้งาน Offline 100%",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#fffdf5",
-  "theme_color": "#0ea5e9",
+  "name": "เก่งภาษาไทย — แอปเรียนภาษาไทยสำหรับเด็ก",
+  "description": "แอปเรียนภาษาไทยแบบอินเทอร์แอกทีฟสำหรับเด็กอนุบาลถึงประถมต้น ใช้งานแบบ Offline 100%",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
+      "src": "icon-192.png",
       "type": "image/png",
+      "sizes": "192x192",
       "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
+      "src": "icon-512.png",
       "type": "image/png",
+      "sizes": "512x512",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "start_url": "index.html",
+  "background_color": "#fffdf5",
+  "theme_color": "#0ea5e9",
+  "display": "standalone",
+  "orientation": "portrait"
 }
