@@ -762,7 +762,7 @@
     }
 
     // ----------------- มินิเกม -----------------
-    function nextQuiz() {
+    function nextQuiz(autoPlay = false) {
       const shuffled = [...CONSONANTS].sort(() => 0.5 - Math.random());
       const choices = shuffled.slice(0, 4);
       quizCurrent = choices[Math.floor(Math.random() * choices.length)];
@@ -781,7 +781,7 @@
             quizScore += 3;
             quizStreak += 1;
             addScore(3);
-            setTimeout(nextQuiz, 1200);
+            setTimeout(() => nextQuiz(true), 1200);
           } else {
             btn.style.background = 'var(--coral-light)';
             btn.style.borderColor = 'var(--coral)';
@@ -793,7 +793,9 @@
         };
         container.appendChild(btn);
       });
-      playQuizQuestionSound();
+      if (autoPlay) {
+        playQuizQuestionSound();
+      }
     }
 
     function playQuizQuestionSound() {
@@ -855,15 +857,31 @@
       }
     }
 
-    // ----------------- เริ่มต้นระบบเมื่อโหลดหน้าเสร็จ -----------------
+    // ----------------- เริ่มต้นระบบและโหลดเสียงทันที -----------------
     window.addEventListener('load', () => {
       renderConsonants();
       renderVowels();
       renderSpelling();
       showFlashcard();
-      nextQuiz();
+      nextQuiz(false);
       renderStickers();
       renderHistory();
+
+      // สั่งออกเสียงต้อนรับและอ่านตัวอักษรแรกทันทีที่เปิดแอป
+      setTimeout(() => {
+        speakThai("ยินดีต้อนรับสู่แอปเก่งภาษาไทย ก ไก่");
+      }, 500);
+
+      // สำรองกรณีเบราว์เซอร์บล็อก autoplay ให้เริ่มเสียงทันทีที่แตะหน้าจอครั้งแรก
+      const unlockAudioOnTouch = () => {
+        if ('speechSynthesis' in window && !window.speechSynthesis.speaking) {
+          playCurrentConsonant();
+        }
+        window.removeEventListener('click', unlockAudioOnTouch);
+        window.removeEventListener('touchstart', unlockAudioOnTouch);
+      };
+      window.addEventListener('click', unlockAudioOnTouch, { once: true });
+      window.addEventListener('touchstart', unlockAudioOnTouch, { once: true });
 
       // ลงทะเบียน Service Worker อย่างปลอดภัย
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -875,5 +893,3 @@
   </script>
 </body>
 </html>
-
-      
