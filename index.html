@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- แท็กควบคุม PWA & Theme สำหรับ Android และ iOS -->
+  <!-- การกำหนดค่า PWA และ Theme Color สำหรับระบบปฏิบัติการ Android และ iOS -->
   <meta name="theme-color" content="#0ea5e9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="เก่งภาษาไทย" />
 
-  <!-- เชื่อมโยง Manifest และ Icons (ใช้ ./ เสมอ) -->
+  <!-- การเชื่อมโยงไฟล์ Manifest และไอคอนผ่าน Relative Path -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -96,7 +96,7 @@
     .speed-control select { background: transparent; border: none; color: white; font-weight: bold; font-size: 14px; outline: none; cursor: pointer; }
     .speed-control select option { color: var(--ink); }
 
-    /* Navigation Tabs (3D Pills) */
+    /* Navigation Tabs */
     .nav-tabs {
       display: flex; justify-content: center; gap: 12px; max-width: 1140px;
       margin: 22px auto 18px; padding: 4px 16px; overflow-x: auto; scrollbar-width: none;
@@ -136,7 +136,7 @@
     .app-section { display: none; animation: popIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .app-section.active { display: block; }
 
-    /* Action Button (3D Pop Effect) */
+    /* Action Buttons */
     .btn-action {
       background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
       color: white; border: none; padding: 12px 24px;
@@ -206,7 +206,7 @@
       border: 3px solid #e0f2fe; flex-shrink: 0;
     }
 
-    /* Grids & Cards with Depth */
+    /* Grids & Cards */
     .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; margin-top: 16px; }
 
     .item-card {
@@ -347,7 +347,6 @@
     <div class="header-inner">
       <div class="brand">
         <div class="mascot-badge animate-float">
-          <!-- นกฮูกมาสคอต SVG -->
           <svg width="44" height="44" viewBox="0 0 100 100">
             <ellipse cx="50" cy="55" rx="35" ry="38" fill="#F59E0B" />
             <circle cx="36" cy="45" r="14" fill="#FFFFFF" />
@@ -362,23 +361,23 @@
         <div>
           <h1 class="brand-title">เก่งภาษาไทย</h1>
           <div class="brand-sub">
-            <span>สำหรับน้องๆ อนุบาล - ประถมต้น</span>
+            <span>สำหรับนักเรียนระดับชั้นอนุบาลถึงประถมศึกษาตอนต้น</span>
           </div>
         </div>
       </div>
 
       <div class="speed-control">
-        <span>🔊 ความเร็ว:</span>
+        <span>🔊 ความเร็วเสียง:</span>
         <select id="voiceSpeed" onchange="changeVoiceSpeed()">
           <option value="0.6">ช้า (0.6x)</option>
-          <option value="0.85" selected>ปานกลาง (0.85x)</option>
+          <option value="0.85" selected>ปกติ (0.85x)</option>
           <option value="1.15">เร็ว (1.15x)</option>
         </select>
       </div>
     </div>
   </header>
 
-  <!-- แถบเมนูเปลี่ยนหน้า -->
+  <!-- แถบเมนูนำทาง -->
   <nav class="nav-tabs">
     <button class="tab-btn active" onclick="switchSection('consonants')">พยัญชนะ</button>
     <button class="tab-btn" onclick="switchSection('vowels')">สระ</button>
@@ -389,7 +388,7 @@
     <button class="tab-btn" onclick="switchSection('history')">ประวัติ</button>
   </nav>
 
-  <!-- เนื้อหาหลัก -->
+  <!-- พื้นที่แสดงผลหลัก -->
   <main class="main-container">
 
     <!-- 1. หมวดพยัญชนะ -->
@@ -432,7 +431,7 @@
     <!-- 3. ห้องสะกดคำ -->
     <section id="sec-spelling" class="app-section">
       <div class="lab-box">
-        <h2 style="margin-top:0;">🧪 ห้องทดลองประสมคำ</h2>
+        <h2 style="margin-top:0;">ห้องทดลองประสมคำ</h2>
         <div class="lab-slots">
           <div class="lab-slot active" id="slot-con">ก</div>
           <div style="font-size:28px; font-weight:bold;">+</div>
@@ -440,9 +439,9 @@
           <div style="font-size:28px; font-weight:bold;">=</div>
           <div class="lab-slot active" id="slot-result" style="border-color:var(--mint); color:var(--mint-dark);">กา</div>
         </div>
-        <button class="btn-action btn-mint" style="font-size:17px; padding:12px 28px;" onclick="speakSpelledWord()">🎉 ออกเสียงสะกดคำ</button>
+        <button class="btn-action btn-mint" style="font-size:17px; padding:12px 28px;" onclick="speakSpelledWord()">ออกเสียงสะกดคำ</button>
       </div>
-      <h3 style="margin-top:24px;">คำพื้นฐานน่าฝึก</h3>
+      <h3 style="margin-top:24px;">คำพื้นฐานสำหรับฝึกฝน</h3>
       <div class="item-grid" id="blended-words-grid"></div>
     </section>
 
@@ -454,7 +453,7 @@
             <div class="fc-face fc-front">
               <div id="fc-emoji" style="font-size:56px;">🐔</div>
               <div class="fc-big" id="fc-front-main">ก</div>
-              <div style="font-size:13px; color:var(--muted);">แตะการ์ดเพื่อพลิกดูคำอ่าน</div>
+              <div style="font-size:13px; color:var(--muted);">เลือกบัตรคำเพื่อพลิกดูคำอ่าน</div>
             </div>
             <div class="fc-face fc-back">
               <div id="fc-back-main" style="font-size:42px; font-weight:bold; color:var(--sky);">ก ไก่</div>
@@ -463,10 +462,10 @@
           </div>
         </div>
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          <button class="btn-action btn-muted" onclick="prevFlashcard()">⏮️ ก่อนหน้า</button>
-          <button class="btn-action" onclick="speakCurrentFlashcard()">🔊 ฟังเสียง</button>
-          <button class="btn-action btn-mint" onclick="markFlashcardMemorized()">⭐ จำได้แล้ว</button>
-          <button class="btn-action" onclick="nextFlashcard()">ถัดไป ⏭️</button>
+          <button class="btn-action btn-muted" onclick="prevFlashcard()">ก่อนหน้า</button>
+          <button class="btn-action" onclick="speakCurrentFlashcard()">ฟังเสียง</button>
+          <button class="btn-action btn-mint" onclick="markFlashcardMemorized()">จดจำแล้ว</button>
+          <button class="btn-action" onclick="nextFlashcard()">ถัดไป</button>
         </div>
       </div>
     </section>
@@ -475,15 +474,15 @@
     <section id="sec-quiz" class="app-section">
       <div class="quiz-box" id="quiz-container">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-          <strong style="font-size:18px;">🎮 ตอบคำถามทายเสียง</strong>
+          <strong style="font-size:18px;">แบบทดสอบทายเสียง</strong>
           <div style="font-weight:bold;">
-            <span>⭐ คะแนน: <span id="quiz-score-val">0</span></span>
-            <span style="color:var(--coral); margin-left:10px;">🔥 คอมโบ: <span id="quiz-streak-val">0</span></span>
+            <span>คะแนน: <span id="quiz-score-val">0</span></span>
+            <span style="color:var(--coral); margin-left:10px;">ความต่อเนื่อง: <span id="quiz-streak-val">0</span></span>
           </div>
         </div>
         <div style="text-align:center;">
-          <button class="btn-action btn-pink" style="font-size:16px; padding:12px 24px; margin-bottom:14px;" onclick="playQuizQuestionSound()">🔊 ฟังเสียงโจทย์อีกครั้ง</button>
-          <p style="margin:0; color:var(--muted);">ฟังเสียงแล้วเลือกตัวอักษรที่ตรงกับเสียงอ่าน:</p>
+          <button class="btn-action btn-pink" style="font-size:16px; padding:12px 24px; margin-bottom:14px;" onclick="playQuizQuestionSound()">ฟังเสียงโจทย์</button>
+          <p style="margin:0; color:var(--muted);">เลือกตัวอักษรที่ตรงกับเสียงอ่านที่ได้รับฟัง:</p>
         </div>
         <div class="quiz-options" id="quiz-options-container"></div>
       </div>
@@ -491,16 +490,16 @@
 
     <!-- 6. สมุดสติกเกอร์ -->
     <section id="sec-stickers" class="app-section">
-      <h2>🌟 สมุดสะสมสติกเกอร์คนเก่ง (<span id="stickerNavCount">1</span>/16)</h2>
-      <p style="color:var(--muted); margin-top:0;">ทุกๆ 3 คะแนนที่ได้จากมินิเกมหรือการฝึกทบทวน จะปลดล็อกสติกเกอร์ดวงใหม่!</p>
+      <h2>สมุดสะสมสติกเกอร์ (<span id="stickerNavCount">1</span>/16)</h2>
+      <p style="color:var(--muted); margin-top:0;">การทำแบบทดสอบหรือกิจกรรมทบทวนครบทุก 3 คะแนน จะปลดล็อกสติกเกอร์รายการใหม่</p>
       <div class="sticker-grid" id="sticker-book-grid"></div>
     </section>
 
     <!-- 7. ประวัติการเรียน -->
     <section id="sec-history" class="app-section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h2 style="margin:0;">📊 ประวัติการฝึกฝน</h2>
-        <button class="btn-action btn-coral" onclick="clearAllHistory()">🗑️ ล้างประวัติ</button>
+        <h2 style="margin:0;">ประวัติกิจกรรมการเรียนรู้</h2>
+        <button class="btn-action btn-coral" onclick="clearAllHistory()">ล้างประวัติข้อมูล</button>
       </div>
       <div style="overflow-x:auto;">
         <table class="history-table">
@@ -514,9 +513,9 @@
 
   </main>
 
-  <!-- สคริปต์ระบบแอปและลงทะเบียน Service Worker -->
+  <!-- การควบคุมระบบและการทำงานร่วมกับ Service Worker -->
   <script>
-    // ----------------- ข้อมูลพื้นฐาน -----------------
+    // ----------------- ชุดข้อมูลพื้นฐาน -----------------
     const CONSONANTS = [
       { ch: "ก", name: "ไก่", read: "กอ", cls: "mid", emoji: "🐔" },
       { ch: "ข", name: "ไข่", read: "ขอ", cls: "high", emoji: "🥚" },
@@ -581,6 +580,14 @@
       { sym: "โ◌", name: "สระ โอ", sound: "โอ", type: "long", ex: "โต", form: "โ" },
       { sym: "เ◌าะ", name: "สระ เอาะ", sound: "เอาะ", type: "short", ex: "เกาะ", form: "เ◌าะ" },
       { sym: "◌อ", name: "สระ ออ", sound: "ออ", type: "long", ex: "รอ", form: "อ" },
+      { sym: "เ◌อะ", name: "สระ เออะ", sound: "เออะ", type: "short", ex: "เลอะ", form: "เ◌อะ" },
+      { sym: "เ◌อ", name: "สระ เออ", sound: "เออ", type: "long", ex: "เธอ", form: "เ◌อ" },
+      { sym: "เ◌ียะ", name: "สระ เอียะ", sound: "เอียะ", type: "short", ex: "เปียะ", form: "เ◌ียะ" },
+      { sym: "เ◌ีย", name: "สระ เอีย", sound: "เอีย", type: "long", ex: "เสีย", form: "เ◌ีย" },
+      { sym: "เ◌ือะ", name: "สระ เอือะ", sound: "เอือะ", type: "short", ex: "เกือะ", form: "เ◌ือะ" },
+      { sym: "เ◌ือ", name: "สระ เอือ", sound: "เอือ", type: "long", ex: "เรือ", form: "เ◌ือ" },
+      { sym: "◌ัวะ", name: "สระ อัวะ", sound: "อัวะ", type: "short", ex: "ผัวะ", form: "◌ัวะ" },
+      { sym: "◌ัว", name: "สระ อัว", sound: "อัว", type: "long", ex: "วัว", form: "◌ัว" },
       { sym: "◌ำ", name: "สระ อำ", sound: "อำ", type: "short", ex: "ดำ", form: "ำ" },
       { sym: "ใ◌", name: "สระ ใอ", speakName: "สระ ไอ ไม้ม้วน", sound: "ไอ", type: "short", ex: "ใจ", form: "ใ" },
       { sym: "ไ◌", name: "สระ ไอ", speakName: "สระ ไอ ไม้มลาย", sound: "ไอ", type: "short", ex: "ไป", form: "ไ" },
@@ -597,7 +604,13 @@
       { word: "ดี", read: "ดอ อี ดี", emoji: "👍" },
       { word: "มือ", read: "มอ อือ มือ", emoji: "✋" },
       { word: "ใจ", read: "จอ ไอ ใจ", emoji: "❤️" },
-      { word: "โต", read: "ตอ โอ โต", emoji: "🦒" }
+      { word: "โต", read: "ตอ โอ โต", emoji: "🦒" },
+      { word: "ไฟ", read: "ฟอ ไอ ไฟ", emoji: "🔥" },
+      { word: "เรือ", read: "รอ เอือ เรือ", emoji: "⛵" },
+      { word: "วัว", read: "วอ อัว วัว", emoji: "🐄" },
+      { word: "โบ", read: "บอ โอ โบ", emoji: "🎀" },
+      { word: "หู", read: "หอ อู หู", emoji: "👂" },
+      { word: "แพ", read: "พอ แอ แพ", emoji: "🚣" }
     ];
 
     const STICKERS = [
@@ -608,10 +621,18 @@
       { id: 5, emoji: "🐬", title: "โลมาอัจฉริยะ" },
       { id: 6, emoji: "🏆", title: "แชมป์คนเก่ง" },
       { id: 7, emoji: "🌈", title: "สายรุ้งสดใส" },
-      { id: 8, emoji: "👑", title: "ราชาภาษาไทย" }
+      { id: 8, emoji: "👑", title: "ราชาภาษาไทย" },
+      { id: 9, emoji: "🍓", title: "สตรอว์เบอร์รี" },
+      { id: 10, emoji: "🎈", title: "ลูกโป่งวิเศษ" },
+      { id: 11, emoji: "🦖", title: "ไดโนเสาร์" },
+      { id: 12, emoji: "🎨", title: "จิตรกรน้อย" },
+      { id: 13, emoji: "🧸", title: "หมีน้อย" },
+      { id: 14, emoji: "🚗", title: "รถแข่งซิ่ง" },
+      { id: 15, emoji: "🐼", title: "แพนด้าเก่ง" },
+      { id: 16, emoji: "🍕", title: "พิซซ่าฉลอง" }
     ];
 
-    // ----------------- ตัวแปรสถานะ -----------------
+    // ----------------- สถานะระบบ -----------------
     let currentSpeechSpeed = 0.85;
     let selectedConsonant = CONSONANTS[0];
     let selectedVowel = VOWELS[1];
@@ -622,7 +643,7 @@
     let historyLog = JSON.parse(localStorage.getItem('keng_thai_history') || '[]');
     let unlockedStickers = JSON.parse(localStorage.getItem('keng_thai_stickers') || '[1]');
 
-    // ----------------- ระบบเสียงอ่าน Offline -----------------
+    // ----------------- การสังเคราะห์เสียง (Offline TTS) -----------------
     function speakThai(text) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -645,7 +666,7 @@
       event.target.classList.add('active');
     }
 
-    // ----------------- พยัญชนะ & สระ -----------------
+    // ----------------- การประมวลผลหมวดพยัญชนะและสระ -----------------
     function renderConsonants() {
       const grid = document.getElementById('consonants-grid');
       grid.innerHTML = '';
@@ -712,7 +733,7 @@
       });
     }
 
-    // ----------------- สะกดคำ -----------------
+    // ----------------- การประมวลผลหมวดสะกดคำ -----------------
     function renderSpelling() {
       const grid = document.getElementById('blended-words-grid');
       grid.innerHTML = '';
@@ -737,7 +758,7 @@
       addScore(1);
     }
 
-    // ----------------- แฟลชการ์ด -----------------
+    // ----------------- การประมวลผลแฟลชการ์ด -----------------
     function showFlashcard() {
       const card = document.getElementById('flashcard');
       card.classList.remove('is-flipped');
@@ -756,12 +777,12 @@
       speakThai(`${item.read} ${item.speakName || item.name}`);
     }
     function markFlashcardMemorized() {
-      speakThai('เก่งมากๆ เลยครับ!');
+      speakThai('จดจำข้อมูลเรียบร้อยแล้ว');
       addScore(1);
       setTimeout(nextFlashcard, 700);
     }
 
-    // ----------------- มินิเกม -----------------
+    // ----------------- การประมวลผลแบบทดสอบ -----------------
     function nextQuiz(autoPlay = false) {
       const shuffled = [...CONSONANTS].sort(() => 0.5 - Math.random());
       const choices = shuffled.slice(0, 4);
@@ -777,7 +798,7 @@
           if (opt.ch === quizCurrent.ch) {
             btn.style.background = 'var(--mint-light)';
             btn.style.borderColor = 'var(--mint)';
-            speakThai('ถูกต้องแล้วครับ เก่งมาก!');
+            speakThai('คำตอบถูกต้อง');
             quizScore += 3;
             quizStreak += 1;
             addScore(3);
@@ -785,7 +806,7 @@
           } else {
             btn.style.background = 'var(--coral-light)';
             btn.style.borderColor = 'var(--coral)';
-            speakThai('ยังไม่ใช่ครับ ลองฟังอีกครั้งนะ');
+            speakThai('คำตอบไม่ถูกต้อง โปรดรับฟังอีกครั้ง');
             quizStreak = 0;
           }
           document.getElementById('quiz-score-val').textContent = quizScore;
@@ -799,10 +820,10 @@
     }
 
     function playQuizQuestionSound() {
-      if (quizCurrent) speakThai(`ไหนลองหาตัว ... ${quizCurrent.read} ${quizCurrent.speakName || quizCurrent.name}`);
+      if (quizCurrent) speakThai(`โปรดค้นหาตัวอักษร ... ${quizCurrent.read} ${quizCurrent.speakName || quizCurrent.name}`);
     }
 
-    // ----------------- สติกเกอร์ & ประวัติ -----------------
+    // ----------------- การจัดการสติกเกอร์และประวัติ -----------------
     function addScore(pts) {
       const nextUnlockCount = Math.min(STICKERS.length, 1 + Math.floor(quizScore / 3));
       for (let i = 1; i <= nextUnlockCount; i++) {
@@ -820,7 +841,7 @@
         const slot = document.createElement('div');
         slot.className = 'sticker-slot' + (isUnlocked ? ' unlocked' : '');
         slot.innerHTML = `<div class="sticker-emoji">${s.emoji}</div><div style="font-size:13px; font-weight:bold; margin-top:6px;">${isUnlocked ? s.title : 'ล็อกอยู่'}</div>`;
-        if (isUnlocked) slot.onclick = () => speakThai(`ยินดีด้วยจ้า สติกเกอร์ ${s.title}`);
+        if (isUnlocked) slot.onclick = () => speakThai(`สติกเกอร์ ${s.title}`);
         grid.appendChild(slot);
       });
       document.getElementById('stickerNavCount').textContent = unlockedStickers.length;
@@ -839,7 +860,7 @@
       const tbody = document.getElementById('history-rows-container');
       tbody.innerHTML = '';
       if (!historyLog.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">ยังไม่มีประวัติการฝึก</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">ไม่มีประวัติการฝึกฝนในระบบ</td></tr>';
         return;
       }
       historyLog.forEach(h => {
@@ -850,14 +871,14 @@
     }
 
     function clearAllHistory() {
-      if (confirm('ต้องการล้างประวัติการเรียนทั้งหมดหรือไม่?')) {
+      if (confirm('ยืนยันการลบประวัติกิจกรรมทั้งหมดหรือไม่?')) {
         historyLog = [];
         localStorage.removeItem('keng_thai_history');
         renderHistory();
       }
     }
 
-    // ----------------- เริ่มต้นระบบและโหลดเสียงทันที -----------------
+    // ----------------- การเริ่มต้นระบบและลงทะเบียน Service Worker -----------------
     window.addEventListener('load', () => {
       renderConsonants();
       renderVowels();
@@ -867,12 +888,12 @@
       renderStickers();
       renderHistory();
 
-      // สั่งออกเสียงต้อนรับและอ่านตัวอักษรแรกทันทีที่เปิดแอป
+      // การเล่นเสียงต้อนรับอัตโนมัติเมื่อเปิดใช้งานหน้าเว็บ
       setTimeout(() => {
-        speakThai("ยินดีต้อนรับสู่แอปเก่งภาษาไทย ก ไก่");
+        speakThai("ยินดีต้อนรับสู่แอปพลิเคชันเก่งภาษาไทย ก ไก่");
       }, 500);
 
-      // สำรองกรณีเบราว์เซอร์บล็อก autoplay ให้เริ่มเสียงทันทีที่แตะหน้าจอครั้งแรก
+      // รองรับข้อกำหนดของเบราว์เซอร์กรณีบล็อกการเล่นเสียงอัตโนมัติ
       const unlockAudioOnTouch = () => {
         if ('speechSynthesis' in window && !window.speechSynthesis.speaking) {
           playCurrentConsonant();
@@ -883,11 +904,11 @@
       window.addEventListener('click', unlockAudioOnTouch, { once: true });
       window.addEventListener('touchstart', unlockAudioOnTouch, { once: true });
 
-      // ลงทะเบียน Service Worker อย่างปลอดภัย
+      // การลงทะเบียน Service Worker ในสภาพแวดล้อมที่ปลอดภัย
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         navigator.serviceWorker.register('./sw.js')
-          .then(reg => console.log('Service Worker ลงทะเบียนสำเร็จ: Scope คือ', reg.scope))
-          .catch(err => console.error('Service Worker ลงทะเบียนล้มเหลว:', err));
+          .then(reg => console.log('การลงทะเบียน Service Worker สำเร็จ ขอบเขต:', reg.scope))
+          .catch(err => console.error('การลงทะเบียน Service Worker ล้มเหลว:', err));
       }
     });
   </script>
