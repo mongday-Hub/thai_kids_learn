@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- การกำหนดค่า PWA และ Theme Color สำหรับระบบปฏิบัติการ Android และ iOS -->
+  <!-- การกำหนดค่า PWA สำหรับระบบปฏิบัติการ Android และ iOS -->
   <meta name="theme-color" content="#0ea5e9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="เก่งภาษาไทย" />
 
-  <!-- การเชื่อมโยงไฟล์ Manifest และไอคอนผ่าน Relative Path -->
+  <!-- การเชื่อมโยงไฟล์ Manifest และไอคอน -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -59,9 +59,8 @@
 
     /* Keyframe Animations */
     @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    @keyframes popIn { 0% { transform: scale(0.95) translateY(8px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+    @keyframes popIn { 0% { transform: scale(0.96) translateY(8px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
     @keyframes bouncePop { 0% { transform: scale(1); } 35% { transform: scale(1.12); } 70% { transform: scale(0.96); } 100% { transform: scale(1); } }
-    @keyframes soundWave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
 
     .animate-float { animation: floatSlow 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
     .animate-bounce-pop { animation: bouncePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -88,10 +87,9 @@
     .brand-sub { margin: 2px 0 0; font-size: 14px; opacity: 0.95; }
 
     .speed-control {
-      background: rgba(255, 255, 255, 0.2); border: 2px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.5);
       border-radius: 18px; padding: 6px 14px; color: white; display: flex; align-items: center; gap: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); backdrop-filter: blur(6px);
     }
     .speed-control select { background: transparent; border: none; color: white; font-weight: bold; font-size: 14px; outline: none; cursor: pointer; }
     .speed-control select option { color: var(--ink); }
@@ -108,28 +106,18 @@
       padding: 10px 18px; border-radius: 50px; font-weight: 800; cursor: pointer;
       box-shadow: 0 4px 0 var(--border), 0 6px 14px rgba(15, 23, 42, 0.05);
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      white-space: nowrap; font-size: 14px; position: relative;
+      white-space: nowrap; font-size: 14px;
     }
     .tab-btn:hover {
-      transform: translateY(-2px);
-      border-color: #bae6fd;
-      color: var(--sky);
+      transform: translateY(-2px); border-color: #bae6fd; color: var(--sky);
       box-shadow: 0 6px 0 #bae6fd, 0 8px 16px rgba(14, 165, 233, 0.1);
     }
-    .tab-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--border);
-    }
+    .tab-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
     .tab-btn.active {
       background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
-      color: #ffffff;
-      border-color: #0284c7;
+      color: #ffffff; border-color: #0284c7;
       box-shadow: 0 5px 0 #0284c7, 0 8px 20px rgba(14, 165, 233, 0.28);
       transform: translateY(-2px);
-    }
-    .tab-btn.active:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #0284c7;
     }
 
     .main-container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
@@ -144,7 +132,6 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 5px 0 var(--sky-dark), 0 8px 18px rgba(14, 165, 233, 0.28);
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
     }
     .btn-action:hover {
       transform: translateY(-2px);
@@ -152,7 +139,7 @@
     }
     .btn-action:active {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--sky-dark), 0 2px 6px rgba(14, 165, 233, 0.2);
+      box-shadow: 0 1px 0 var(--sky-dark);
     }
 
     .btn-sun {
@@ -214,20 +201,14 @@
       text-align: center; cursor: pointer; border: 2px solid var(--border);
       box-shadow: 0 5px 0 var(--border), 0 6px 14px rgba(15, 23, 42, 0.04);
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
     }
     .item-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--sky);
+      transform: translateY(-4px); border-color: var(--sky);
       box-shadow: 0 8px 0 #bae6fd, 0 12px 20px rgba(14, 165, 233, 0.12);
     }
-    .item-card:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--border);
-    }
+    .item-card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
     .item-card.active {
-      border-color: var(--sky);
-      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: var(--sky); background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
       box-shadow: 0 5px 0 #7dd3fc, 0 8px 16px rgba(14, 165, 233, 0.16);
     }
     .item-char { font-size: 38px; font-weight: 800; color: var(--ink); }
@@ -241,7 +222,15 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 4px 0 var(--border);
       border: 2px solid var(--border); text-align: center;
     }
-    .lab-slots { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 24px 0; flex-wrap: wrap; }
+    .mixer-selectors {
+      display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .mixer-selectors select {
+      font-size: 16px; font-weight: 800; padding: 10px 14px; border-radius: 14px;
+      border: 2px solid var(--border); background: var(--surface-soft); color: var(--ink);
+      box-shadow: 0 3px 0 var(--border); outline: none; cursor: pointer;
+    }
+    .lab-slots { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
     .lab-slot {
       width: 90px; height: 90px; background: var(--surface-soft); border: 3px dashed var(--border);
       border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 34px; font-weight: bold; color: var(--muted);
@@ -249,7 +238,7 @@
     }
     .lab-slot.active {
       border-style: solid; border-color: var(--sky); background: #f0f9ff; color: var(--sky);
-      box-shadow: 0 4px 0 #bae6fd, inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 0 #bae6fd;
     }
 
     /* Flashcard */
@@ -281,14 +270,10 @@
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .quiz-opt:hover {
-      transform: translateY(-3px);
-      border-color: var(--sky);
+      transform: translateY(-3px); border-color: var(--sky);
       box-shadow: 0 8px 0 #bae6fd, 0 10px 18px rgba(14, 165, 233, 0.12);
     }
-    .quiz-opt:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--border);
-    }
+    .quiz-opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
 
     /* Stickers */
     .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 16px; margin-top: 20px; }
@@ -307,10 +292,7 @@
       transform: translateY(-4px) scale(1.02);
       box-shadow: 0 8px 0 #f472b6, 0 14px 22px rgba(236, 72, 153, 0.18);
     }
-    .sticker-slot.unlocked:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #f472b6;
-    }
+    .sticker-slot.unlocked:active { transform: translateY(3px); box-shadow: 0 1px 0 #f472b6; }
     .sticker-emoji { font-size: 50px; filter: grayscale(100%); opacity: 0.28; transition: transform 0.2s; }
     .sticker-slot.unlocked:hover .sticker-emoji { transform: scale(1.15); }
     .sticker-slot.unlocked .sticker-emoji { filter: none; opacity: 1; }
@@ -379,13 +361,13 @@
 
   <!-- แถบเมนูนำทาง -->
   <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchSection('consonants')">พยัญชนะ</button>
-    <button class="tab-btn" onclick="switchSection('vowels')">สระ</button>
-    <button class="tab-btn" onclick="switchSection('spelling')">ห้องสะกดคำ</button>
-    <button class="tab-btn" onclick="switchSection('flashcards')">แฟลชการ์ด</button>
-    <button class="tab-btn" onclick="switchSection('quiz')">มินิเกม</button>
-    <button class="tab-btn" onclick="switchSection('stickers')">สติกเกอร์</button>
-    <button class="tab-btn" onclick="switchSection('history')">ประวัติ</button>
+    <button class="tab-btn active" onclick="switchSection('consonants', this)">พยัญชนะ</button>
+    <button class="tab-btn" onclick="switchSection('vowels', this)">สระ</button>
+    <button class="tab-btn" onclick="switchSection('spelling', this)">ห้องสะกดคำ</button>
+    <button class="tab-btn" onclick="switchSection('flashcards', this)">แฟลชการ์ด</button>
+    <button class="tab-btn" onclick="switchSection('quiz', this)">มินิเกม</button>
+    <button class="tab-btn" onclick="switchSection('stickers', this)">สติกเกอร์</button>
+    <button class="tab-btn" onclick="switchSection('history', this)">ประวัติ</button>
   </nav>
 
   <!-- พื้นที่แสดงผลหลัก -->
@@ -428,10 +410,21 @@
       <div class="item-grid" id="vowels-grid"></div>
     </section>
 
-    <!-- 3. ห้องสะกดคำ -->
+    <!-- 3. ห้องสะกดคำ (Interactive Dynamic Mixer) -->
     <section id="sec-spelling" class="app-section">
       <div class="lab-box">
         <h2 style="margin-top:0;">ห้องทดลองประสมคำ</h2>
+        <div class="mixer-selectors">
+          <div>
+            <label style="font-weight:bold; font-size:14px; color:var(--muted); display:block; margin-bottom:4px;">เลือกพยัญชนะต้น:</label>
+            <select id="mixConsonantSelect" onchange="updateSpellingMixer()"></select>
+          </div>
+          <div>
+            <label style="font-weight:bold; font-size:14px; color:var(--muted); display:block; margin-bottom:4px;">เลือกสระ:</label>
+            <select id="mixVowelSelect" onchange="updateSpellingMixer()"></select>
+          </div>
+        </div>
+
         <div class="lab-slots">
           <div class="lab-slot active" id="slot-con">ก</div>
           <div style="font-size:28px; font-weight:bold;">+</div>
@@ -441,22 +434,27 @@
         </div>
         <button class="btn-action btn-mint" style="font-size:17px; padding:12px 28px;" onclick="speakSpelledWord()">ออกเสียงสะกดคำ</button>
       </div>
-      <h3 style="margin-top:24px;">คำพื้นฐานสำหรับฝึกฝน</h3>
+      <h3 style="margin-top:24px;">คำพื้นฐานสำหรับฝึกฝน (แตะเพื่อฝึกสะกด)</h3>
       <div class="item-grid" id="blended-words-grid"></div>
     </section>
 
     <!-- 4. แฟลชการ์ด -->
     <section id="sec-flashcards" class="app-section">
       <div class="fc-container">
+        <div class="filter-bar" style="justify-content:center; margin-bottom:14px;">
+          <button class="filter-btn active" onclick="changeFlashcardCategory('consonants', this)">พยัญชนะ</button>
+          <button class="filter-btn" onclick="changeFlashcardCategory('vowels', this)">สระ</button>
+          <button class="filter-btn" onclick="changeFlashcardCategory('words', this)">คำพื้นฐาน</button>
+        </div>
         <div class="fc-scene" onclick="flipFlashcard()">
           <div class="fc-card" id="flashcard">
             <div class="fc-face fc-front">
               <div id="fc-emoji" style="font-size:56px;">🐔</div>
               <div class="fc-big" id="fc-front-main">ก</div>
-              <div style="font-size:13px; color:var(--muted);">เลือกบัตรคำเพื่อพลิกดูคำอ่าน</div>
+              <div style="font-size:13px; color:var(--muted);">แตะบัตรคำเพื่อพลิกดูคำอ่าน</div>
             </div>
             <div class="fc-face fc-back">
-              <div id="fc-back-main" style="font-size:42px; font-weight:bold; color:var(--sky);">ก ไก่</div>
+              <div id="fc-back-main" style="font-size:40px; font-weight:bold; color:var(--sky);">ก ไก่</div>
               <div id="fc-back-desc" style="font-size:18px; font-weight:bold; margin-top:8px;">ออกเสียงว่า: กอ</div>
             </div>
           </div>
@@ -464,7 +462,7 @@
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
           <button class="btn-action btn-muted" onclick="prevFlashcard()">ก่อนหน้า</button>
           <button class="btn-action" onclick="speakCurrentFlashcard()">ฟังเสียง</button>
-          <button class="btn-action btn-mint" onclick="markFlashcardMemorized()">จดจำแล้ว</button>
+          <button class="btn-action btn-mint" onclick="markFlashcardMemorized()">จดจำแล้ว ⭐</button>
           <button class="btn-action" onclick="nextFlashcard()">ถัดไป</button>
         </div>
       </div>
@@ -513,9 +511,9 @@
 
   </main>
 
-  <!-- การควบคุมระบบและการทำงานร่วมกับ Service Worker -->
+  <!-- สคริปต์ควบคุมการทำงานทั้งหมด -->
   <script>
-    // ----------------- ชุดข้อมูลพื้นฐาน -----------------
+    // ----------------- ชุดข้อมูลมาตรฐาน -----------------
     const CONSONANTS = [
       { ch: "ก", name: "ไก่", read: "กอ", cls: "mid", emoji: "🐔" },
       { ch: "ข", name: "ไข่", read: "ขอ", cls: "high", emoji: "🥚" },
@@ -564,53 +562,53 @@
     ];
 
     const VOWELS = [
-      { sym: "◌ะ", name: "สระ อะ", sound: "อะ", type: "short", ex: "กะ", form: "ะ" },
-      { sym: "◌า", name: "สระ อา", sound: "อา", type: "long", ex: "กา", form: "า" },
-      { sym: "◌ิ", name: "สระ อิ", sound: "อิ", type: "short", ex: "กิ", form: "ิ" },
-      { sym: "◌ี", name: "สระ อี", sound: "อี", type: "long", ex: "มี", form: "ี" },
-      { sym: "◌ึ", name: "สระ อึ", sound: "อึ", type: "short", ex: "อึ", form: "ึ" },
-      { sym: "◌ือ", name: "สระ อือ", sound: "อือ", type: "long", ex: "มือ", form: "ือ" },
-      { sym: "◌ุ", name: "สระ อุ", sound: "อุ", type: "short", ex: "ดุ", form: "ุ" },
-      { sym: "◌ู", name: "สระ อู", sound: "อู", type: "long", ex: "ปู", form: "ู" },
-      { sym: "เ◌ะ", name: "สระ เอะ", sound: "เอะ", type: "short", ex: "เกะ", form: "เ◌ะ" },
-      { sym: "เ◌", name: "สระ เอ", sound: "เอ", type: "long", ex: "เก", form: "เ" },
-      { sym: "แ◌ะ", name: "สระ แอะ", sound: "แอะ", type: "short", ex: "แกะ", form: "แ◌ะ" },
-      { sym: "แ◌", name: "สระ แอ", sound: "แอ", type: "long", ex: "แก", form: "แ" },
-      { sym: "โ◌ะ", name: "สระ โอะ", sound: "โอะ", type: "short", ex: "โกะ", form: "โ◌ะ" },
-      { sym: "โ◌", name: "สระ โอ", sound: "โอ", type: "long", ex: "โต", form: "โ" },
-      { sym: "เ◌าะ", name: "สระ เอาะ", sound: "เอาะ", type: "short", ex: "เกาะ", form: "เ◌าะ" },
-      { sym: "◌อ", name: "สระ ออ", sound: "ออ", type: "long", ex: "รอ", form: "อ" },
-      { sym: "เ◌อะ", name: "สระ เออะ", sound: "เออะ", type: "short", ex: "เลอะ", form: "เ◌อะ" },
-      { sym: "เ◌อ", name: "สระ เออ", sound: "เออ", type: "long", ex: "เธอ", form: "เ◌อ" },
-      { sym: "เ◌ียะ", name: "สระ เอียะ", sound: "เอียะ", type: "short", ex: "เปียะ", form: "เ◌ียะ" },
-      { sym: "เ◌ีย", name: "สระ เอีย", sound: "เอีย", type: "long", ex: "เสีย", form: "เ◌ีย" },
-      { sym: "เ◌ือะ", name: "สระ เอือะ", sound: "เอือะ", type: "short", ex: "เกือะ", form: "เ◌ือะ" },
-      { sym: "เ◌ือ", name: "สระ เอือ", sound: "เอือ", type: "long", ex: "เรือ", form: "เ◌ือ" },
-      { sym: "◌ัวะ", name: "สระ อัวะ", sound: "อัวะ", type: "short", ex: "ผัวะ", form: "◌ัวะ" },
-      { sym: "◌ัว", name: "สระ อัว", sound: "อัว", type: "long", ex: "วัว", form: "◌ัว" },
-      { sym: "◌ำ", name: "สระ อำ", sound: "อำ", type: "short", ex: "ดำ", form: "ำ" },
-      { sym: "ใ◌", name: "สระ ใอ", speakName: "สระ ไอ ไม้ม้วน", sound: "ไอ", type: "short", ex: "ใจ", form: "ใ" },
-      { sym: "ไ◌", name: "สระ ไอ", speakName: "สระ ไอ ไม้มลาย", sound: "ไอ", type: "short", ex: "ไป", form: "ไ" },
-      { sym: "เ◌า", name: "สระ เอา", sound: "เอา", type: "short", ex: "เกา", form: "เ◌า" }
+      { sym: "◌ะ", name: "สระ อะ", sound: "อะ", type: "short", ex: "กะ", pos: "after", form: "ะ" },
+      { sym: "◌า", name: "สระ อา", sound: "อา", type: "long", ex: "กา", pos: "after", form: "า" },
+      { sym: "◌ิ", name: "สระ อิ", sound: "อิ", type: "short", ex: "กิ", pos: "above", form: "ิ" },
+      { sym: "◌ี", name: "สระ อี", sound: "อี", type: "long", ex: "มี", pos: "above", form: "ี" },
+      { sym: "◌ึ", name: "สระ อึ", sound: "อึ", type: "short", ex: "อึ", pos: "above", form: "ึ" },
+      { sym: "◌ือ", name: "สระ อือ", sound: "อือ", type: "long", ex: "มือ", pos: "above_after", form: "ือ" },
+      { sym: "◌ุ", name: "สระ อุ", sound: "อุ", type: "short", ex: "ดุ", pos: "below", form: "ุ" },
+      { sym: "◌ู", name: "สระ อู", sound: "อู", type: "long", ex: "ปู", pos: "below", form: "ู" },
+      { sym: "เ◌ะ", name: "สระ เอะ", sound: "เอะ", type: "short", ex: "เกะ", pos: "wrap", pre: "เ", post: "ะ" },
+      { sym: "เ◌", name: "สระ เอ", sound: "เอ", type: "long", ex: "เก", pos: "before", form: "เ" },
+      { sym: "แ◌ะ", name: "สระ แอะ", sound: "แอะ", type: "short", ex: "แกะ", pos: "wrap", pre: "แ", post: "ะ" },
+      { sym: "แ◌", name: "สระ แอ", sound: "แอ", type: "long", ex: "แก", pos: "before", form: "แ" },
+      { sym: "โ◌ะ", name: "สระ โอะ", sound: "โอะ", type: "short", ex: "โกะ", pos: "wrap", pre: "โ", post: "ะ" },
+      { sym: "โ◌", name: "สระ โอ", sound: "โอ", type: "long", ex: "โต", pos: "before", form: "โ" },
+      { sym: "เ◌าะ", name: "สระ เอาะ", sound: "เอาะ", type: "short", ex: "เกาะ", pos: "wrap", pre: "เ", post: "าะ" },
+      { sym: "◌อ", name: "สระ ออ", sound: "ออ", type: "long", ex: "รอ", pos: "after", form: "อ" },
+      { sym: "เ◌อะ", name: "สระ เออะ", sound: "เออะ", type: "short", ex: "เลอะ", pos: "wrap", pre: "เ", post: "อะ" },
+      { sym: "เ◌อ", name: "สระ เออ", sound: "เออ", type: "long", ex: "เธอ", pos: "wrap", pre: "เ", post: "อ" },
+      { sym: "เ◌ียะ", name: "สระ เอียะ", sound: "เอียะ", type: "short", ex: "เปียะ", pos: "wrap", pre: "เ", post: "ียะ" },
+      { sym: "เ◌ีย", name: "สระ เอีย", sound: "เอีย", type: "long", ex: "เสีย", pos: "wrap", pre: "เ", post: "ีย" },
+      { sym: "เ◌ือะ", name: "สระ เอือะ", sound: "เอือะ", type: "short", ex: "เกือะ", pos: "wrap", pre: "เ", post: "ือะ" },
+      { sym: "เ◌ือ", name: "สระ เอือ", sound: "เอือ", type: "long", ex: "เรือ", pos: "wrap", pre: "เ", post: "ือ" },
+      { sym: "◌ัวะ", name: "สระ อัวะ", sound: "อัวะ", type: "short", ex: "ผัวะ", pos: "after", form: "ัวะ" },
+      { sym: "◌ัว", name: "สระ อัว", sound: "อัว", type: "long", ex: "วัว", pos: "after", form: "ัว" },
+      { sym: "◌ำ", name: "สระ อำ", sound: "อำ", type: "short", ex: "ดำ", pos: "after", form: "ำ" },
+      { sym: "ใ◌", name: "สระ ใอ", speakName: "สระ ไอ ไม้ม้วน", sound: "ไอ", type: "short", ex: "ใจ", pos: "before", form: "ใ" },
+      { sym: "ไ◌", name: "สระ ไอ", speakName: "สระ ไอ ไม้มลาย", sound: "ไอ", type: "short", ex: "ไป", pos: "before", form: "ไ" },
+      { sym: "เ◌า", name: "สระ เอา", sound: "เอา", type: "short", ex: "เกา", pos: "wrap", pre: "เ", post: "า" }
     ];
 
     const BASIC_WORDS = [
-      { word: "กา", read: "กอ อา กา", emoji: "🐦" },
-      { word: "ตา", read: "ตอ อา ตา", emoji: "👁️" },
-      { word: "มา", read: "มอ อา มา", emoji: "🏃" },
-      { word: "ขา", read: "ขอ อา ขา", emoji: "🦵" },
-      { word: "ปู", read: "ปอ อู ปู", emoji: "🦀" },
-      { word: "ดู", read: "ดอ อู ดู", emoji: "👀" },
-      { word: "ดี", read: "ดอ อี ดี", emoji: "👍" },
-      { word: "มือ", read: "มอ อือ มือ", emoji: "✋" },
-      { word: "ใจ", read: "จอ ไอ ใจ", emoji: "❤️" },
-      { word: "โต", read: "ตอ โอ โต", emoji: "🦒" },
-      { word: "ไฟ", read: "ฟอ ไอ ไฟ", emoji: "🔥" },
-      { word: "เรือ", read: "รอ เอือ เรือ", emoji: "⛵" },
-      { word: "วัว", read: "วอ อัว วัว", emoji: "🐄" },
-      { word: "โบ", read: "บอ โอ โบ", emoji: "🎀" },
-      { word: "หู", read: "หอ อู หู", emoji: "👂" },
-      { word: "แพ", read: "พอ แอ แพ", emoji: "🚣" }
+      { c: "ก", vIdx: 1, word: "กา", read: "กอ อา กา", emoji: "🐦" },
+      { c: "ต", vIdx: 1, word: "ตา", read: "ตอ อา ตา", emoji: "👁️" },
+      { c: "ม", vIdx: 1, word: "มา", read: "มอ อา มา", emoji: "🏃" },
+      { c: "ข", vIdx: 1, word: "ขา", read: "ขอ อา ขา", emoji: "🦵" },
+      { c: "ป", vIdx: 7, word: "ปู", read: "ปอ อู ปู", emoji: "🦀" },
+      { c: "ด", vIdx: 7, word: "ดู", read: "ดอ อู ดู", emoji: "👀" },
+      { c: "ด", vIdx: 3, word: "ดี", read: "ดอ อี ดี", emoji: "👍" },
+      { c: "ม", vIdx: 5, word: "มือ", read: "มอ อือ มือ", emoji: "✋" },
+      { c: "จ", vIdx: 25, word: "ใจ", read: "จอ ไอ ใจ", emoji: "❤️" },
+      { c: "ต", vIdx: 13, word: "โต", read: "ตอ โอ โต", emoji: "🦒" },
+      { c: "ฟ", vIdx: 26, word: "ไฟ", read: "ฟอ ไอ ไฟ", emoji: "🔥" },
+      { c: "ร", vIdx: 21, word: "เรือ", read: "รอ เอือ เรือ", emoji: "⛵" },
+      { c: "ว", vIdx: 23, word: "วัว", read: "วอ อัว วัว", emoji: "🐄" },
+      { c: "บ", vIdx: 13, word: "โบ", read: "บอ โอ โบ", emoji: "🎀" },
+      { c: "ห", vIdx: 7, word: "หู", read: "หอ อู หู", emoji: "👂" },
+      { c: "พ", vIdx: 11, word: "แพ", read: "พอ แอ แพ", emoji: "🚣" }
     ];
 
     const STICKERS = [
@@ -632,18 +630,25 @@
       { id: 16, emoji: "🍕", title: "พิซซ่าฉลอง" }
     ];
 
-    // ----------------- สถานะระบบ -----------------
+    // ----------------- ตัวแปรสถานะระบบ -----------------
     let currentSpeechSpeed = 0.85;
     let selectedConsonant = CONSONANTS[0];
     let selectedVowel = VOWELS[1];
+
+    let fcCategory = 'consonants';
     let fcIndex = 0;
+    let fcDeck = [];
+
     let quizScore = 0;
     let quizStreak = 0;
     let quizCurrent = null;
+    let quizAnswered = false;
+
+    let totalScore = parseInt(localStorage.getItem('keng_thai_total_score') || '0', 10);
     let historyLog = JSON.parse(localStorage.getItem('keng_thai_history') || '[]');
     let unlockedStickers = JSON.parse(localStorage.getItem('keng_thai_stickers') || '[1]');
 
-    // ----------------- การสังเคราะห์เสียง (Offline TTS) -----------------
+    // ----------------- การสังเคราะห์เสียงพูด -----------------
     function speakThai(text) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -659,14 +664,15 @@
       currentSpeechSpeed = parseFloat(document.getElementById('voiceSpeed').value);
     }
 
-    function switchSection(id) {
+    function switchSection(id, btnElement) {
       document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('sec-' + id).classList.add('active');
-      event.target.classList.add('active');
+      const sec = document.getElementById('sec-' + id);
+      if (sec) sec.classList.add('active');
+      if (btnElement) btnElement.classList.add('active');
     }
 
-    // ----------------- การประมวลผลหมวดพยัญชนะและสระ -----------------
+    // ----------------- หมวดพยัญชนะและสระ -----------------
     function renderConsonants() {
       const grid = document.getElementById('consonants-grid');
       grid.innerHTML = '';
@@ -682,6 +688,7 @@
           renderConsonants();
           playCurrentConsonant();
           addHistory('พยัญชนะ', `${c.ch} ${c.name}`, `อ่านว่า ${c.read}`);
+          addScore(1);
         };
         grid.appendChild(card);
       });
@@ -715,6 +722,7 @@
           renderVowels();
           playCurrentVowel();
           addHistory('สระ', v.name, `เสียง ${v.sound}`);
+          addScore(1);
         };
         grid.appendChild(card);
       });
@@ -733,57 +741,134 @@
       });
     }
 
-    // ----------------- การประมวลผลหมวดสะกดคำ -----------------
-    function renderSpelling() {
+    // ----------------- ห้องสะกดคำ (Dynamic Spelling Mixer) -----------------
+    function combineThaiWord(cChar, vObj) {
+      if (vObj.pos === 'before') return vObj.form + cChar;
+      if (vObj.pos === 'wrap') return vObj.pre + cChar + vObj.post;
+      return cChar + vObj.form;
+    }
+
+    function initSpellingMixer() {
+      const cSelect = document.getElementById('mixConsonantSelect');
+      const vSelect = document.getElementById('mixVowelSelect');
+      cSelect.innerHTML = '';
+      vSelect.innerHTML = '';
+
+      CONSONANTS.filter(c => !"ฃฅ".includes(c.ch)).forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.ch;
+        opt.textContent = `${c.ch} (${c.read})`;
+        cSelect.appendChild(opt);
+      });
+
+      VOWELS.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${v.sym} (${v.name})`;
+        vSelect.appendChild(opt);
+      });
+
+      cSelect.value = 'ก';
+      vSelect.value = '1';
+      updateSpellingMixer();
+    }
+
+    function updateSpellingMixer() {
+      const cChar = document.getElementById('mixConsonantSelect').value;
+      const vIdx = parseInt(document.getElementById('mixVowelSelect').value, 10);
+      const cObj = CONSONANTS.find(c => c.ch === cChar) || CONSONANTS[0];
+      const vObj = VOWELS[vIdx] || VOWELS[1];
+
+      const combined = combineThaiWord(cObj.ch, vObj);
+      document.getElementById('slot-con').textContent = cObj.ch;
+      document.getElementById('slot-vow').textContent = vObj.sym;
+      document.getElementById('slot-result').textContent = combined;
+
+      return { cObj, vObj, combined };
+    }
+
+    function speakSpelledWord() {
+      const { cObj, vObj, combined } = updateSpellingMixer();
+      speakThai(`${cObj.read}, ${vObj.sound}, ${combined}`);
+      addHistory('สะกดคำ', combined, `${cObj.read} + ${vObj.sound}`);
+      addScore(1);
+    }
+
+    function renderSpellingWords() {
       const grid = document.getElementById('blended-words-grid');
       grid.innerHTML = '';
-      BASIC_WORDS.forEach(w => {
+      BASIC_WORDS.forEach(item => {
         const card = document.createElement('div');
         card.className = 'item-card';
         card.style.background = 'var(--mint-light)';
-        card.innerHTML = `<div class="item-char" style="color:var(--mint);">${w.word}</div><div class="item-emoji">${w.emoji}</div><div class="item-desc">${w.read}</div>`;
+        card.innerHTML = `<div class="item-char" style="color:var(--mint-dark);">${item.word}</div><div class="item-emoji">${item.emoji}</div><div class="item-desc">${item.read}</div>`;
         card.onclick = () => {
-          speakThai(`${w.read}, ${w.word}`);
-          addHistory('สะกดคำ', w.word, w.read);
-          addScore(1);
+          document.getElementById('mixConsonantSelect').value = item.c;
+          document.getElementById('mixVowelSelect').value = String(item.vIdx);
+          speakSpelledWord();
         };
         grid.appendChild(card);
       });
     }
 
-    function speakSpelledWord() {
-      const res = document.getElementById('slot-result').textContent;
-      speakThai(`กอ, อา, ${res}`);
-      addHistory('สะกดคำ', res, 'กอ อา กา');
-      addScore(1);
+    // ----------------- แฟลชการ์ด -----------------
+    function buildFlashcardDeck(cat) {
+      if (cat === 'consonants') {
+        return CONSONANTS.map(c => ({
+          front: c.ch, emoji: c.emoji,
+          back: `${c.ch} ${c.name}`, desc: `ออกเสียงว่า: ${c.read}`,
+          speak: `${c.read} ${c.speakName || c.name}`
+        }));
+      }
+      if (cat === 'vowels') {
+        return VOWELS.map(v => ({
+          front: v.sym, emoji: "🔤",
+          back: v.name, desc: `ตัวอย่างคำ: ${v.ex}`,
+          speak: `${v.speakName || v.name} เช่น ${v.ex}`
+        }));
+      }
+      return BASIC_WORDS.map(w => ({
+        front: w.word, emoji: w.emoji,
+        back: w.word, desc: `สะกดว่า: ${w.read}`,
+        speak: `${w.read}, ${w.word}`
+      }));
     }
 
-    // ----------------- การประมวลผลแฟลชการ์ด -----------------
+    function changeFlashcardCategory(cat, btn) {
+      document.querySelectorAll('#sec-flashcards .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      fcCategory = cat;
+      fcIndex = 0;
+      fcDeck = buildFlashcardDeck(cat);
+      showFlashcard();
+    }
+
     function showFlashcard() {
       const card = document.getElementById('flashcard');
       card.classList.remove('is-flipped');
-      const item = CONSONANTS[fcIndex];
+      if (!fcDeck.length) return;
+      const item = fcDeck[fcIndex];
       document.getElementById('fc-emoji').textContent = item.emoji;
-      document.getElementById('fc-front-main').textContent = item.ch;
-      document.getElementById('fc-back-main').textContent = `${item.ch} ${item.name}`;
-      document.getElementById('fc-back-desc').textContent = `ออกเสียงว่า: ${item.read}`;
+      document.getElementById('fc-front-main').textContent = item.front;
+      document.getElementById('fc-back-main').textContent = item.back;
+      document.getElementById('fc-back-desc').textContent = item.desc;
     }
 
     function flipFlashcard() { document.getElementById('flashcard').classList.toggle('is-flipped'); }
-    function nextFlashcard() { fcIndex = (fcIndex + 1) % CONSONANTS.length; showFlashcard(); }
-    function prevFlashcard() { fcIndex = (fcIndex - 1 + CONSONANTS.length) % CONSONANTS.length; showFlashcard(); }
+    function nextFlashcard() { fcIndex = (fcIndex + 1) % fcDeck.length; showFlashcard(); }
+    function prevFlashcard() { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; showFlashcard(); }
     function speakCurrentFlashcard() {
-      const item = CONSONANTS[fcIndex];
-      speakThai(`${item.read} ${item.speakName || item.name}`);
+      if (fcDeck[fcIndex]) speakThai(fcDeck[fcIndex].speak);
     }
     function markFlashcardMemorized() {
       speakThai('จดจำข้อมูลเรียบร้อยแล้ว');
       addScore(1);
-      setTimeout(nextFlashcard, 700);
+      setTimeout(nextFlashcard, 600);
     }
 
-    // ----------------- การประมวลผลแบบทดสอบ -----------------
+    // ----------------- มินิเกม -----------------
     function nextQuiz(autoPlay = false) {
+      quizAnswered = false;
       const shuffled = [...CONSONANTS].sort(() => 0.5 - Math.random());
       const choices = shuffled.slice(0, 4);
       quizCurrent = choices[Math.floor(Math.random() * choices.length)];
@@ -795,6 +880,9 @@
         btn.className = 'quiz-opt';
         btn.textContent = opt.ch;
         btn.onclick = () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+
           if (opt.ch === quizCurrent.ch) {
             btn.style.background = 'var(--mint-light)';
             btn.style.borderColor = 'var(--mint)';
@@ -802,31 +890,34 @@
             quizScore += 3;
             quizStreak += 1;
             addScore(3);
+            addHistory('มินิเกม', opt.ch, 'ตอบถูกต้อง');
             setTimeout(() => nextQuiz(true), 1200);
           } else {
             btn.style.background = 'var(--coral-light)';
             btn.style.borderColor = 'var(--coral)';
-            speakThai('คำตอบไม่ถูกต้อง โปรดรับฟังอีกครั้ง');
+            speakThai('คำตอบไม่ถูกต้อง โปรดลองใหม่');
             quizStreak = 0;
+            quizAnswered = false;
           }
           document.getElementById('quiz-score-val').textContent = quizScore;
           document.getElementById('quiz-streak-val').textContent = quizStreak;
         };
         container.appendChild(btn);
       });
-      if (autoPlay) {
-        playQuizQuestionSound();
-      }
+
+      if (autoPlay) playQuizQuestionSound();
     }
 
     function playQuizQuestionSound() {
       if (quizCurrent) speakThai(`โปรดค้นหาตัวอักษร ... ${quizCurrent.read} ${quizCurrent.speakName || quizCurrent.name}`);
     }
 
-    // ----------------- การจัดการสติกเกอร์และประวัติ -----------------
+    // ----------------- สติกเกอร์และประวัติ -----------------
     function addScore(pts) {
-      const nextUnlockCount = Math.min(STICKERS.length, 1 + Math.floor(quizScore / 3));
-      for (let i = 1; i <= nextUnlockCount; i++) {
+      totalScore += pts;
+      localStorage.setItem('keng_thai_total_score', totalScore.toString());
+      const unlockTarget = Math.min(STICKERS.length, 1 + Math.floor(totalScore / 3));
+      for (let i = 1; i <= unlockTarget; i++) {
         if (!unlockedStickers.includes(i)) unlockedStickers.push(i);
       }
       localStorage.setItem('keng_thai_stickers', JSON.stringify(unlockedStickers));
@@ -878,37 +969,38 @@
       }
     }
 
-    // ----------------- การเริ่มต้นระบบและลงทะเบียน Service Worker -----------------
+    // ----------------- เริ่มต้นระบบและลงทะเบียน Service Worker -----------------
     window.addEventListener('load', () => {
       renderConsonants();
       renderVowels();
-      renderSpelling();
-      showFlashcard();
+      initSpellingMixer();
+      renderSpellingWords();
+      changeFlashcardCategory('consonants', null);
       nextQuiz(false);
       renderStickers();
       renderHistory();
 
-      // การเล่นเสียงต้อนรับอัตโนมัติเมื่อเปิดใช้งานหน้าเว็บ
+      // การเล่นเสียงต้อนรับเริ่มต้น
       setTimeout(() => {
         speakThai("ยินดีต้อนรับสู่แอปพลิเคชันเก่งภาษาไทย ก ไก่");
       }, 500);
 
-      // รองรับข้อกำหนดของเบราว์เซอร์กรณีบล็อกการเล่นเสียงอัตโนมัติ
-      const unlockAudioOnTouch = () => {
+      // ระบบปลดล็อกเสียงเมื่อสัมผัสหน้าจอครั้งแรก (Audio Unlock)
+      const unlockAudio = () => {
         if ('speechSynthesis' in window && !window.speechSynthesis.speaking) {
           playCurrentConsonant();
         }
-        window.removeEventListener('click', unlockAudioOnTouch);
-        window.removeEventListener('touchstart', unlockAudioOnTouch);
+        window.removeEventListener('click', unlockAudio);
+        window.removeEventListener('touchstart', unlockAudio);
       };
-      window.addEventListener('click', unlockAudioOnTouch, { once: true });
-      window.addEventListener('touchstart', unlockAudioOnTouch, { once: true });
+      window.addEventListener('click', unlockAudio, { once: true });
+      window.addEventListener('touchstart', unlockAudio, { once: true });
 
-      // การลงทะเบียน Service Worker ในสภาพแวดล้อมที่ปลอดภัย
+      // การลงทะเบียน Service Worker สำหรับ PWA / Offline Mode
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         navigator.serviceWorker.register('./sw.js')
-          .then(reg => console.log('การลงทะเบียน Service Worker สำเร็จ ขอบเขต:', reg.scope))
-          .catch(err => console.error('การลงทะเบียน Service Worker ล้มเหลว:', err));
+          .then(reg => console.log('Service Worker ลงทะเบียนสำเร็จ ขอบเขต:', reg.scope))
+          .catch(err => console.error('Service Worker ลงทะเบียนล้มเหลว:', err));
       }
     });
   </script>
