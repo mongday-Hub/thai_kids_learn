@@ -1,4 +1,4 @@
-const CACHE_NAME = 'keng-thai-pwa-v6';
+const CACHE_NAME = 'keng-thai-pwa-v7';
 
 // รายการไฟล์ที่ต้องดาวน์โหลดลงเครื่องทันทีที่ติดตั้งแอป
 const ASSETS_TO_CACHE = [
