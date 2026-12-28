@@ -1,0 +1,3289 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" id="pwa-manifest-link" href="" />
+  <link rel="icon" id="pwa-favicon" type="image/png" href="" />
+  <title>เก่งภาษาไทย — แอปเรียนภาษาไทยสำหรับเด็ก</title>
+  <style>
+    :root {
+      --bg: #eef7ff;
+      --surface: rgba(255, 255, 255, 0.68);
+      --surface-soft: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-blur: blur(18px) saturate(165%);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+      --border: rgba(226, 232, 240, 0.85);
+      --ink: #1e293b;
+      --muted: #526075;
+
+      --sky: #0ea5e9;
+      --sky-light: rgba(224, 242, 254, 0.78);
+      --sun: #f59e0b;
+      --sun-light: rgba(254, 243, 199, 0.78);
+      --coral: #f43f5e;
+      --coral-light: rgba(255, 228, 230, 0.78);
+      --mint: #10b981;
+      --mint-light: rgba(209, 250, 229, 0.78);
+      --purple: #8b5cf6;
+      --purple-light: rgba(237, 233, 254, 0.78);
+      --pink: #ec4899;
+      --pink-light: rgba(252, 231, 243, 0.78);
+
+      --radius: 24px;
+      --radius-sm: 14px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-pop: 0 14px 32px rgba(14, 165, 233, 0.18);
+      --font: "Sarabun", "Sukhumvit Set", "Thonburi", "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(253, 224, 71, 0.42) 0%, transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.38) 0%, transparent 38%),
+        radial-gradient(circle at 82% 84%, rgba(52, 211, 153, 0.32) 0%, transparent 36%),
+        radial-gradient(circle at 18% 82%, rgba(196, 181, 253, 0.34) 0%, transparent 36%),
+        linear-gradient(160deg, #f0f9ff 0%, #fffdf5 50%, #f5f3ff 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.1); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-bounce-pop { animation: bouncePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* Shell */
+    .app-header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 55%, #22d3ee 100%);
+      color: #ffffff;
+      padding: 16px 20px 22px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mascot-badge {
+      width: 56px;
+      height: 56px;
+      background: #ffffff;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 14px;
+      opacity: 0.95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .speed-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .speed-label {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 6px 0 8px;
+      opacity: 0.95;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .speed-btn.active {
+      background: #ffffff;
+      color: #0284c7;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-pwa-header {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-pwa-header:hover {
+      background: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+      transition: transform 0.15s, border-color 0.2s, background 0.2s, box-shadow 0.15s;
+    }
+
+    .nav-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+    }
+
+    .nav-tab:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-tab:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .nav-tab[data-tab="consonants"].active {
+      background: var(--sky-light);
+      border-color: var(--sky);
+      color: #0369a1;
+      box-shadow: 0 4px 0 #7dd3fc;
+    }
+    .nav-tab[data-tab="vowels"].active {
+      background: var(--sun-light);
+      border-color: var(--sun);
+      color: #b45309;
+      box-shadow: 0 4px 0 #fcd34d;
+    }
+    .nav-tab[data-tab="spelling"].active {
+      background: var(--mint-light);
+      border-color: var(--mint);
+      color: #047857;
+      box-shadow: 0 4px 0 #6ee7b7;
+    }
+    .nav-tab[data-tab="flashcards"].active {
+      background: var(--purple-light);
+      border-color: var(--purple);
+      color: #6d28d9;
+      box-shadow: 0 4px 0 #c4b5fd;
+    }
+    .nav-tab[data-tab="minigame"].active {
+      background: var(--pink-light);
+      border-color: var(--pink);
+      color: #be185d;
+      box-shadow: 0 4px 0 #f9a8d4;
+    }
+    .nav-tab[data-tab="stickers"].active {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+      box-shadow: 0 4px 0 #fde047;
+    }
+    .nav-tab[data-tab="history"].active {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      color: #be123c;
+      box-shadow: 0 4px 0 #fda4af;
+    }
+
+    /* Audio Banner */
+    .audio-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .audio-now-playing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 16px;
+      background: var(--sky);
+      border-radius: 4px;
+      transform: scaleY(0.35);
+      transition: transform 0.2s;
+    }
+
+    .wave-bars.speaking .wave-bar {
+      animation: soundWave 0.65s ease-in-out infinite;
+    }
+    .wave-bars.speaking .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bars.speaking .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bars.speaking .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+
+    .voice-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section Panel */
+    .panel {
+      display: none;
+      animation: popIn 0.25s ease-out;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Spotlight Banner */
+    .spotlight-card {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .spotlight-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-glyph {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 3px solid var(--sky);
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      font-weight: 800;
+      color: #0284c7;
+      box-shadow: 0 6px 0 #bae6fd;
+      flex-shrink: 0;
+    }
+
+    .spotlight-info h3 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .spotlight-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .spotlight-card {
+        top: 8px;
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .spotlight-left {
+        gap: 12px;
+        flex-wrap: nowrap;
+      }
+      .spotlight-glyph {
+        width: 68px;
+        height: 68px;
+        font-size: 38px;
+        border-radius: 18px;
+      }
+      .spotlight-info h3 {
+        font-size: 19px;
+      }
+      .spotlight-info p {
+        font-size: 13px;
+      }
+      .spotlight-card .btn {
+        width: 100%;
+        padding: 9px 14px;
+        font-size: 14px;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--sky);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0284c7;
+    }
+    .btn-primary:hover { background: #0284c7; }
+
+    .btn-sun {
+      background: var(--sun);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #d97706;
+    }
+    .btn-sun:hover { background: #d97706; }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #059669;
+    }
+    .btn-mint:hover { background: #059669; }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #7c3aed;
+    }
+    .btn-purple:hover { background: #7c3aed; }
+
+    .btn-pink {
+      background: var(--pink);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #db2777;
+    }
+    .btn-pink:hover { background: #db2777; }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #e11d48;
+    }
+    .btn-coral:hover { background: #e11d48; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .btn-outline:hover { border-color: var(--sky); }
+
+    /* Grids */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+    }
+
+    .letter-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky);
+      box-shadow: 0 7px 0 #bae6fd;
+    }
+
+    .letter-card.selected {
+      border-color: var(--sky);
+      background: #f0f9ff;
+      box-shadow: 0 5px 0 #7dd3fc;
+    }
+
+    .letter-char {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .letter-emoji {
+      font-size: 46px;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .thai-svg-icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+      overflow: visible;
+    }
+
+    @keyframes svgBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes chingLeft {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      50% { transform: rotate(6deg) translateX(2px); }
+    }
+    @keyframes chingRight {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      50% { transform: rotate(-6deg) translateX(-2px); }
+    }
+    @keyframes waveRipple {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(2.5px); }
+    }
+    @keyframes lidLift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.85; }
+    }
+    @keyframes staffSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes owlBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    .svg-bob { animation: svgBob 2.4s ease-in-out infinite; transform-origin: center; }
+    .svg-ching-l { animation: chingLeft 1.4s ease-in-out infinite; transform-origin: 24px 20px; }
+    .svg-ching-r { animation: chingRight 1.4s ease-in-out infinite; transform-origin: 40px 20px; }
+    .svg-wave { animation: waveRipple 2s ease-in-out infinite; }
+    .svg-lid { animation: lidLift 2.2s ease-in-out infinite; }
+    .svg-star { animation: starPulse 1.8s ease-in-out infinite; transform-origin: 32px 18px; }
+    .svg-staff { animation: staffSway 2.6s ease-in-out infinite; transform-origin: 53px 58px; }
+    .owl-eye { animation: owlBlink 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    .letter-word {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .class-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-mid { background: var(--mint); }
+    .dot-high { background: var(--sun); }
+    .dot-low { background: var(--purple); }
+
+    .speaker-mini {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sky-light);
+      color: #0284c7;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Vowels Grid */
+    .vowel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 14px;
+    }
+
+    .vowel-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vowel-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sun);
+      box-shadow: 0 7px 0 #fde68a;
+    }
+
+    .vowel-card.selected {
+      border-color: var(--sun);
+      background: #fffbeb;
+      box-shadow: 0 5px 0 #fcd34d;
+    }
+
+    .vowel-symbol {
+      font-size: 38px;
+      font-weight: 800;
+      color: #b45309;
+      line-height: 1.2;
+    }
+
+    .vowel-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .badge-short { background: #ffe4e6; color: #be123c; }
+    .badge-long { background: #d1fae5; color: #047857; }
+    .badge-special { background: #ede9fe; color: #6d28d9; }
+
+    /* Spelling Lab */
+    .spelling-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .spelling-layout {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .blend-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 2px dashed #6ee7b7;
+      border-radius: 18px;
+      padding: 20px 14px;
+      margin: 14px 0;
+    }
+
+    .blend-part {
+      min-width: 68px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .blend-part.lit {
+      transform: scale(1.1);
+      border-color: var(--mint);
+      background: #d1fae5;
+    }
+
+    .blend-part .big {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .blend-part .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .blend-op {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--mint);
+    }
+
+    .mixer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field select {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .word-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .word-chip {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .word-chip:hover {
+      border-color: var(--mint);
+      background: #ecfdf5;
+      transform: translateY(-2px);
+    }
+
+    .word-chip .w-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .word-chip .w-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Flashcards */
+    .flashcard-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fc-progress-track {
+      height: 12px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .fc-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), #ec4899);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .fc-scene {
+      perspective: 1100px;
+      height: 335px;
+      margin-bottom: 18px;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 3px solid #ddd6fe;
+      border-radius: 26px;
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+      border-color: var(--purple);
+    }
+
+    .fc-big {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #5b21b6;
+    }
+
+    .fc-hint {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .fc-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mini-game */
+    .game-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .game-scoreboard {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 100%);
+      border: 2px solid #fbcfe8;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-prompt-box {
+      background: var(--surface);
+      border: 2px solid #f9a8d4;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .game-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .game-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-choice-btn {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 5px 0 var(--border);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .game-choice-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--pink);
+    }
+
+    .game-choice-btn.correct {
+      background: var(--mint-light);
+      border-color: var(--mint);
+      box-shadow: 0 5px 0 #6ee7b7;
+      animation: bouncePop 0.45s;
+    }
+
+    .game-choice-btn.wrong {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      box-shadow: 0 5px 0 #fda4af;
+      animation: shakeWrong 0.35s;
+    }
+
+    .game-choice-emoji {
+      font-size: 46px;
+      line-height: 1.1;
+    }
+
+    .game-choice-main {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .game-feedback {
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      min-height: 26px;
+    }
+
+    /* Sticker Book */
+    .sticker-banner {
+      background: linear-gradient(135deg, #fef9c3 0%, #fffbeb 100%);
+      border: 2px solid #fde047;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .sticker-slot {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s;
+    }
+
+    .sticker-slot.unlocked {
+      border-color: #eab308;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+      cursor: pointer;
+    }
+
+    .sticker-slot.unlocked:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .sticker-slot.locked {
+      background: var(--surface-soft);
+      border-style: dashed;
+      opacity: 0.72;
+    }
+
+    .sticker-art {
+      font-size: 54px;
+      line-height: 1.1;
+    }
+
+    .sticker-slot.locked .sticker-art {
+      filter: grayscale(100%) opacity(0.35);
+    }
+
+    .sticker-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sticker-hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* History */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-val {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      animation: popIn 0.2s ease-out;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.modal-wide {
+      max-width: 680px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* PWA Modal */
+    .pwa-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .pwa-tab-panel {
+      display: none;
+    }
+    .pwa-tab-panel.active {
+      display: block;
+    }
+    pre.code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 260px;
+      margin: 8px 0 12px;
+    }
+    .icon-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 14px 0;
+    }
+    .icon-preview-item {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      flex: 1 1 180px;
+    }
+    .icon-preview-item img {
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    /* Liquid Glass Enhancements */
+    .app-header {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.86) 0%, rgba(56, 189, 248, 0.82) 55%, rgba(34, 211, 238, 0.86) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 12px 32px rgba(14, 165, 233, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .nav-tab,
+    .audio-status-bar,
+    .letter-card,
+    .vowel-card,
+    .card-box,
+    .fc-face,
+    .game-scoreboard,
+    .game-prompt-box,
+    .game-choice-btn,
+    .sticker-banner,
+    .sticker-slot,
+    .stat-card,
+    .table-wrap,
+    .pill-btn,
+    .word-chip,
+    .modal-card {
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-color: var(--glass-border);
+      box-shadow: var(--shadow), var(--glass-highlight);
+    }
+
+    .spotlight-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 249, 255, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1), var(--glass-highlight);
+    }
+
+    .spotlight-glyph,
+    .blend-part {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn {
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .mascot-badge {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    .speed-toggle {
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .blend-stage {
+      background: linear-gradient(135deg, rgba(236, 253, 245, 0.62) 0%, rgba(240, 249, 255, 0.62) 100%);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 6px 18px rgba(16, 185, 129, 0.08);
+    }
+
+    .field select,
+    #fcDeckSelect,
+    #gameModeSelect {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-color: rgba(255, 255, 255, 0.88) !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    .fc-progress-track {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, rgba(250, 245, 255, 0.78) 0%, rgba(255, 255, 255, 0.72) 100%);
+    }
+
+    .game-scoreboard {
+      background: linear-gradient(135deg, rgba(253, 242, 248, 0.72) 0%, rgba(255, 255, 255, 0.68) 100%);
+    }
+
+    .sticker-banner {
+      background: linear-gradient(135deg, rgba(254, 249, 195, 0.72) 0%, rgba(255, 251, 235, 0.68) 100%);
+    }
+
+    .sticker-slot.unlocked {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(254, 252, 232, 0.7) 100%);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow), var(--glass-highlight);
+    }
+
+    .speaker-mini,
+    .badge {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+    }
+
+    /* Section-Specific Liquid Glass Themes */
+    /* 1. Consonants: Sky Aqua Crystal Glass */
+    #panel-consonants .letter-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 242, 254, 0.56) 100%);
+      border-color: rgba(186, 230, 253, 0.9);
+    }
+    #panel-consonants .letter-card:hover {
+      border-color: rgba(56, 189, 248, 0.95);
+      box-shadow: 0 12px 26px rgba(14, 165, 233, 0.16), var(--glass-highlight);
+    }
+    #panel-consonants .letter-card.selected {
+      background: linear-gradient(155deg, rgba(224, 242, 254, 0.88) 0%, rgba(240, 249, 255, 0.82) 100%);
+      border-color: #0ea5e9;
+    }
+
+    /* 2. Vowels: Warm Amber Honey Glass */
+    #panel-vowels .vowel-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(254, 243, 199, 0.54) 100%);
+      border-color: rgba(253, 230, 138, 0.92);
+    }
+    #panel-vowels .vowel-card:hover {
+      border-color: rgba(245, 158, 11, 0.95);
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.16), var(--glass-highlight);
+    }
+    #panel-vowels .vowel-card.selected {
+      background: linear-gradient(155deg, rgba(254, 243, 199, 0.88) 0%, rgba(255, 251, 235, 0.82) 100%);
+      border-color: #f59e0b;
+    }
+
+    /* 3. Spelling Lab: Emerald Mint Frosted Glass */
+    #panel-spelling .card-box {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.76) 0%, rgba(209, 250, 229, 0.46) 100%);
+      border-color: rgba(167, 243, 208, 0.9);
+    }
+    #panel-spelling .blend-stage {
+      background: linear-gradient(135deg, rgba(209, 250, 229, 0.56) 0%, rgba(224, 242, 254, 0.56) 100%);
+      border-color: rgba(52, 211, 153, 0.75);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+    }
+    #panel-spelling .word-chip {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(236, 253, 245, 0.6) 100%);
+      border-color: rgba(167, 243, 208, 0.88);
+    }
+    #panel-spelling .word-chip:hover {
+      border-color: #10b981;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.16), var(--glass-highlight);
+    }
+
+    /* 4. Flashcards: Lavender Prism 3D Glass */
+    #panel-flashcards .fc-front {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(237, 233, 254, 0.64) 100%);
+      border-color: rgba(216, 180, 254, 0.95);
+    }
+    #panel-flashcards .fc-back {
+      background: linear-gradient(145deg, rgba(237, 233, 254, 0.82) 0%, rgba(255, 255, 255, 0.74) 100%);
+      border-color: rgba(167, 139, 250, 0.95);
+    }
+
+    /* 5. Minigame: Rose Berry Quartz Glass */
+    #panel-minigame .game-scoreboard {
+      background: linear-gradient(135deg, rgba(253, 242, 248, 0.78) 0%, rgba(255, 255, 255, 0.68) 100%);
+      border-color: rgba(249, 168, 212, 0.9);
+    }
+    #panel-minigame .game-prompt-box {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(252, 231, 243, 0.58) 100%);
+      border-color: rgba(244, 114, 182, 0.85);
+    }
+    #panel-minigame .game-choice-btn {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(253, 242, 248, 0.62) 100%);
+      border-color: rgba(251, 207, 232, 0.92);
+    }
+    #panel-minigame .game-choice-btn:hover:not(:disabled) {
+      border-color: #ec4899;
+      box-shadow: 0 12px 24px rgba(236, 72, 153, 0.18), var(--glass-highlight);
+    }
+
+    /* 6. Sticker Book: Sunset Gold Shimmer Glass */
+    #panel-stickers .sticker-banner {
+      background: linear-gradient(135deg, rgba(254, 249, 195, 0.8) 0%, rgba(254, 243, 199, 0.68) 100%);
+      border-color: rgba(250, 204, 21, 0.88);
+    }
+    #panel-stickers .sticker-slot.unlocked {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(254, 249, 195, 0.68) 100%);
+      border-color: rgba(234, 179, 8, 0.85);
+    }
+    #panel-stickers .sticker-slot.locked {
+      background: rgba(248, 250, 252, 0.45);
+      border-color: rgba(203, 213, 225, 0.75);
+    }
+
+    /* 7. History: Coral Peach Smoke Glass */
+    #panel-history .stat-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 228, 230, 0.48) 100%);
+      border-color: rgba(254, 205, 211, 0.9);
+    }
+    #panel-history .table-wrap {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(254, 205, 211, 0.88);
+    }
+    #panel-history th {
+      background: rgba(255, 228, 230, 0.48);
+    }
+    #panel-history tr:hover td {
+      background: rgba(255, 241, 242, 0.55);
+    }
+
+    /* Vowel-First Spelling Lab UI */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.22);
+    }
+
+    .vowel-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .vowel-pick-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 2px solid rgba(167, 243, 208, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      font: inherit;
+      transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s;
+      box-shadow: 0 3px 0 rgba(167, 243, 208, 0.7);
+    }
+
+    .vowel-pick-pill:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+    }
+
+    .vowel-pick-pill.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .vowel-pick-pill .vp-sym {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .vowel-pick-pill .vp-snd {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .word-chip.active-word {
+      border-color: #10b981 !important;
+      background: linear-gradient(155deg, rgba(209, 250, 229, 0.92) 0%, rgba(236, 253, 245, 0.88) 100%) !important;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22), var(--glass-highlight) !important;
+    }
+
+    .custom-mix-details {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+    }
+
+    .custom-mix-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      color: #047857;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #panel-spelling .spotlight-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(236, 253, 245, 0.74) 100%);
+      border-color: rgba(110, 231, 183, 0.9);
+      padding: 16px 20px;
+      gap: 14px;
+    }
+
+    #panel-spelling .spotlight-blend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+
+    @media (max-width: 600px) {
+      #panel-spelling .spotlight-card {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      #panel-spelling .spotlight-blend {
+        gap: 6px;
+      }
+      #panel-spelling .blend-part {
+        min-width: 54px;
+        padding: 6px 8px;
+        border-radius: 12px;
+      }
+      #panel-spelling .blend-part .big {
+        font-size: 26px;
+      }
+      #panel-spelling .blend-part .lbl {
+        font-size: 11px;
+      }
+      #panel-spelling .blend-op {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="mascot-badge animate-float" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="22" fill="#F59E0B"/>
+            <ellipse cx="32" cy="40" rx="14" ry="13" fill="#FEF3C7"/>
+            <circle cx="23" cy="27" r="8" fill="#FFFFFF"/>
+            <circle cx="41" cy="27" r="8" fill="#FFFFFF"/>
+            <g class="owl-eye">
+              <circle cx="24" cy="27" r="4" fill="#1E293B"/>
+              <circle cx="25" cy="25" r="1.5" fill="#FFFFFF"/>
+            </g>
+            <g class="owl-eye">
+              <circle cx="40" cy="27" r="4" fill="#1E293B"/>
+              <circle cx="41" cy="25" r="1.5" fill="#FFFFFF"/>
+            </g>
+            <path d="M29 33L32 38L35 33H29Z" fill="#EA580C"/>
+            <path d="M16 14L23 20L14 23Z" fill="#D97706"/>
+            <path d="M48 14L41 20L50 23Z" fill="#D97706"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">เก่งภาษาไทย</h1>
+          <div class="brand-sub">
+            <span>สนุกกับ ก-ฮ สระ การสะกดคำ และมินิเกม (อนุบาล - ประถมต้น)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="speed-toggle" role="group" aria-label="ความเร็วเสียงอ่าน">
+          <span class="speed-label">ความเร็ว:</span>
+          <button type="button" class="speed-btn" data-speed="0.6">ช้า</button>
+          <button type="button" class="speed-btn active" data-speed="0.85">ปานกลาง</button>
+          <button type="button" class="speed-btn" data-speed="1.15">เร็ว</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navigation -->
+    <nav class="nav-tabs" aria-label="หมวดหมู่การเรียน">
+      <button type="button" class="nav-tab active" data-tab="consonants">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16V9a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v7"/></svg>
+        พยัญชนะ
+      </button>
+      <button type="button" class="nav-tab" data-tab="vowels">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        สระ
+      </button>
+      <button type="button" class="nav-tab" data-tab="spelling">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        การสะกดคำ
+      </button>
+      <button type="button" class="nav-tab" data-tab="flashcards">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9 12h6"/></svg>
+        Flashcards
+      </button>
+      <button type="button" class="nav-tab" data-tab="minigame">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        มินิเกม
+      </button>
+      <button type="button" class="nav-tab" data-tab="stickers">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        สมุดสติกเกอร์
+      </button>
+      <button type="button" class="nav-tab" data-tab="history">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        ประวัติ
+      </button>
+    </nav>
+
+    <!-- Audio Status Bar -->
+    <div class="audio-status-bar" aria-live="polite">
+      <div class="audio-now-playing">
+        <div id="waveBars" class="wave-bars" aria-hidden="true">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+        <span id="audioStatusText">แตะที่ตัวอักษรหรือบัตรคำเพื่อฟังเสียงอ่าน</span>
+      </div>
+      <div id="voiceSupportNote" class="voice-note"></div>
+    </div>
+
+    <!-- PANEL 1: CONSONANTS -->
+    <section id="panel-consonants" class="panel active">
+      <div class="section-head">
+        <h2 class="section-title">พยัญชนะไทย 44 ตัว</h2>
+        <div class="filter-pills" id="consonantFilters">
+          <button type="button" class="pill-btn active" data-filter="all">ทั้งหมด (44)</button>
+          <button type="button" class="pill-btn" data-filter="mid">อักษรกลาง (9)</button>
+          <button type="button" class="pill-btn" data-filter="high">อักษรสูง (11)</button>
+          <button type="button" class="pill-btn" data-filter="low">อักษรต่ำ (24)</button>
+        </div>
+      </div>
+
+      <div class="spotlight-card" id="consonantSpotlight">
+        <div class="spotlight-left">
+          <div class="spotlight-glyph" id="spotChar">ก</div>
+          <div class="spotlight-info">
+            <h3 id="spotTitle">ก ไก่ <span style="font-size:38px; vertical-align:middle; margin-left:6px;">🐔</span></h3>
+            <p id="spotDetail">อ่านออกเสียงว่า "กอ" • หมวด: อักษรกลาง</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="spotSpeakBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          ฟังเสียงอีกครั้ง
+        </button>
+      </div>
+
+      <div class="letter-grid" id="consonantGrid"></div>
+    </section>
+
+    <!-- PANEL 2: VOWELS -->
+    <section id="panel-vowels" class="panel">
+      <div class="section-head">
+        <h2 class="section-title">สระภาษาไทยน่ารู้</h2>
+        <div class="filter-pills" id="vowelFilters">
+          <button type="button" class="pill-btn active" data-vfilter="all">ทั้งหมด (28)</button>
+          <button type="button" class="pill-btn" data-vfilter="short">เสียงสั้น</button>
+          <button type="button" class="pill-btn" data-vfilter="long">เสียงยาว</button>
+          <button type="button" class="pill-btn" data-vfilter="special">สระเกิน</button>
+        </div>
+      </div>
+
+      <div class="spotlight-card" style="border-color: rgba(253, 230, 138, 0.9); background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 251, 235, 0.72) 100%);">
+        <div class="spotlight-left">
+          <div class="spotlight-glyph" id="vSpotChar" style="border-color: var(--sun); color: #b45309; box-shadow: 0 6px 0 #fde68a;">◌า</div>
+          <div class="spotlight-info">
+            <h3 id="vSpotTitle">สระ อา</h3>
+            <p id="vSpotDetail">สระเสียงยาว • ตัวอย่างคำ: กา</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sun" id="vSpotSpeakBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          ฟังเสียงสระ
+        </button>
+      </div>
+
+      <div class="vowel-grid" id="vowelGrid"></div>
+    </section>
+
+    <!-- PANEL 3: SPELLING -->
+    <section id="panel-spelling" class="panel">
+      <div class="section-head">
+        <h2 class="section-title">ฝึกสะกดคำและประสมคำ</h2>
+      </div>
+
+      <div class="spotlight-card" id="spellingSpotlight">
+        <div class="spotlight-blend" aria-live="polite">
+          <div class="blend-part" id="stageC">
+            <div class="big" id="stageCText">ก</div>
+            <div class="lbl" id="stageCRead">กอ</div>
+          </div>
+          <div class="blend-op">+</div>
+          <div class="blend-part" id="stageV">
+            <div class="big" id="stageVText">◌ะ</div>
+            <div class="lbl" id="stageVRead">อะ</div>
+          </div>
+          <div class="blend-op">=</div>
+          <div class="blend-part" id="stageResult" style="border-color: var(--mint);">
+            <div class="big" id="stageResultText" style="color:#047857;">กะ</div>
+            <div class="lbl" id="stageResultRead">กอ - อะ - กะ</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-mint" id="mixSpeakBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          สะกดคำและอ่านออกเสียง
+        </button>
+      </div>
+
+      <div class="spelling-layout">
+        <div class="card-box">
+          <div class="step-badge">ขั้นที่ 1: เลือกสระตั้งต้น</div>
+          <div class="vowel-picker-grid" id="spellingVowelPicker" role="group" aria-label="เลือกสระตั้งต้น"></div>
+
+          <details class="custom-mix-details">
+            <summary>🎛️ หรือเลือกพยัญชนะและสระประสมเอง</summary>
+            <div class="mixer-controls" style="margin-top:10px; margin-bottom:0;">
+              <div class="field">
+                <label for="mixConsonant">พยัญชนะต้น</label>
+                <select id="mixConsonant"></select>
+              </div>
+              <div class="field">
+                <label for="mixVowel">สระ</label>
+                <select id="mixVowel"></select>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card-box">
+          <div class="step-badge">ขั้นที่ 2: แตะคำประสมที่ใช้จริง</div>
+          <h3 id="spellingExamplesTitle" style="margin:0 0 4px;">ตัวอย่างคำสระ อะ</h3>
+          <p style="margin:0 0 10px; font-size:14px; color:var(--muted);">แตะที่คำเพื่อฟังเสียงสะกดทีละส่วน (เช่น กอ อะ กะ)</p>
+          <div class="word-chips" id="guidedWordGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: FLASHCARDS -->
+    <section id="panel-flashcards" class="panel">
+      <div class="flashcard-wrap">
+        <div class="fc-toolbar">
+          <h2 class="section-title" style="margin:0;">บัตรคำ Flashcards</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="fcDeckSelect" aria-label="เลือกชุดบัตรคำ" style="font:inherit; font-weight:700; padding:8px 12px; border-radius:12px; border:2px solid var(--border); background:#fff;">
+              <option value="consonants">พยัญชนะ (ก-ฮ)</option>
+              <option value="vowels">สระไทย</option>
+              <option value="words">คำประสมพื้นฐาน</option>
+            </select>
+            <button type="button" class="btn btn-outline" id="fcShuffleBtn">สลับการ์ด</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:6px;">
+          <span id="fcCounter">ใบที่ 1 / 44</span>
+          <span id="fcMasteredCount">จำได้แล้ว: 0</span>
+        </div>
+        <div class="fc-progress-track">
+          <div class="fc-progress-fill" id="fcProgressFill"></div>
+        </div>
+
+        <div class="fc-scene">
+          <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="แตะเพื่อพลิกบัตรคำ">
+            <div class="fc-face fc-front">
+              <div id="fcFrontEmoji" style="font-size:64px; line-height:1.1; margin-bottom:8px;">🐔</div>
+              <div class="fc-big" id="fcFrontMain">ก</div>
+              <div class="fc-hint">แตะการ์ดเพื่อพลิกดูคำอ่าน</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div id="fcBackTitle" style="font-size:32px; font-weight:800; color:#5b21b6;">ก ไก่</div>
+              <div id="fcBackSub" style="font-size:18px; font-weight:700; color:var(--ink); margin-top:6px;">อ่านว่า: กอ</div>
+              <div id="fcBackNote" style="font-size:14px; color:var(--muted); margin-top:8px;">อักษรกลาง</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions">
+          <button type="button" class="btn btn-purple" id="fcSpeakBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            ฟังเสียง
+          </button>
+          <button type="button" class="btn btn-mint" id="fcGotItBtn">จำได้แล้ว ⭐</button>
+          <button type="button" class="btn btn-outline" id="fcNextBtn">ใบถัดไป →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: MINIGAME -->
+    <section id="panel-minigame" class="panel">
+      <div class="game-wrap">
+        <div class="section-head">
+          <h2 class="section-title">มินิเกมทายเสียงตัวอักษร</h2>
+          <select id="gameModeSelect" aria-label="เลือกโหมดมินิเกม" style="font:inherit; font-weight:700; padding:8px 12px; border-radius:12px; border:2px solid var(--border); background:#fff;">
+            <option value="consonants">ทายพยัญชนะ (ก-ฮ)</option>
+            <option value="vowels">ทายสระไทย</option>
+            <option value="words">ทายคำประสม</option>
+          </select>
+        </div>
+
+        <div class="game-scoreboard">
+          <div>
+            <div style="font-size:13px; color:var(--muted); font-weight:700;">คะแนนสะสม</div>
+            <div style="font-size:26px; font-weight:800; color:#be185d;">⭐ <span id="gameScore">0</span></div>
+          </div>
+          <div>
+            <div style="font-size:13px; color:var(--muted); font-weight:700;">ตอบถูกต่อเนื่อง</div>
+            <div style="font-size:26px; font-weight:800; color:#d97706;">🔥 <span id="gameStreak">0</span></div>
+          </div>
+          <div>
+            <div style="font-size:13px; color:var(--muted); font-weight:700;">ปลดล็อกสติกเกอร์</div>
+            <div style="font-size:15px; font-weight:800; color:#059669;" id="gameStickerHint">ตอบถูกครบทุก 3 ข้อ รับสติกเกอร์!</div>
+          </div>
+        </div>
+
+        <div class="game-prompt-box">
+          <div style="font-size:16px; font-weight:700; color:var(--muted); margin-bottom:12px;">ฟังเสียงแล้วเลือกคำตอบที่ถูกต้อง</div>
+          <button type="button" class="btn btn-pink" id="gamePlaySoundBtn" style="font-size:18px; padding:14px 26px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            ฟังเสียงโจทย์
+          </button>
+          <div class="game-feedback" id="gameFeedback"></div>
+        </div>
+
+        <div class="game-choices" id="gameChoices"></div>
+
+        <div style="text-align:center; margin-top:18px;">
+          <button type="button" class="btn btn-outline" id="gameNextBtn">ข้อถัดไป →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 6: STICKER BOOK -->
+    <section id="panel-stickers" class="panel">
+      <div class="section-head">
+        <h2 class="section-title">สมุดสะสมสติกเกอร์คนเก่ง</h2>
+        <div style="font-size:15px; font-weight:800; color:#854d0e;" id="stickerCountLabel">สะสมได้ 0 / 16 ดวง</div>
+      </div>
+
+      <div class="sticker-banner">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <strong style="font-size:16px;">ความคืบหน้าสมุดสติกเกอร์</strong>
+          <span style="font-size:13px; color:#854d0e; font-weight:700;" id="stickerNextHint">เล่นมินิเกม ฝึกอ่าน หรือเล่น Flashcards เพื่อปลดล็อกสติกเกอร์ใหม่!</span>
+        </div>
+        <div class="fc-progress-track" style="margin-bottom:0; background:#fef08a;">
+          <div class="fc-progress-fill" id="stickerProgressFill" style="background:linear-gradient(90deg, #f59e0b, #10b981);"></div>
+        </div>
+      </div>
+
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </section>
+
+    <!-- PANEL 7: HISTORY -->
+    <section id="panel-history" class="panel">
+      <div class="section-head">
+        <h2 class="section-title">ประวัติการเรียน</h2>
+        <button type="button" class="btn btn-coral" id="clearHistoryBtn">ล้างประวัติ</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="statTotal">0</div>
+          <div class="stat-lbl">ครั้งที่ฝึกทั้งหมด</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statConsonants" style="color:#0284c7;">0</div>
+          <div class="stat-lbl">พยัญชนะที่ฝึก</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statVowels" style="color:#d97706;">0</div>
+          <div class="stat-lbl">สระที่ฝึก</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statSpelling" style="color:#059669;">0</div>
+          <div class="stat-lbl">สะกดคำ / Flashcards / เกม</div>
+        </div>
+      </div>
+
+      <div id="historyContainer"></div>
+    </section>
+  </main>
+
+  <!-- Clear History Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="margin-top:0;">ต้องการล้างประวัติการเรียนใช่ไหม?</h3>
+      <p style="margin:0; color:var(--muted); font-size:14px;">ข้อมูลสถิติและรายการที่ฝึกทั้งหมดจะถูกลบออก</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modalCancelBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-coral" id="modalConfirmBtn">ยืนยันลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // --- CUSTOM SVG ILLUSTRATIONS FOR SPECIFIC CONSONANTS (ANIMATED) ---
+      const SVG_ICONS = {
+        ching: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 18C24 8 40 8 46 18" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/><g class="svg-ching-l"><ellipse cx="19" cy="36" rx="13" ry="15" transform="rotate(-14 19 36)" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/><ellipse cx="18" cy="36" rx="5.5" ry="6.5" transform="rotate(-14 18 36)" fill="#FDE68A"/></g><g class="svg-ching-r"><ellipse cx="45" cy="36" rx="13" ry="15" transform="rotate(14 45 36)" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/><ellipse cx="46" cy="36" rx="5.5" ry="6.5" transform="rotate(14 46 36)" fill="#FEF3C7"/></g></svg>`,
+        nen: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 58C16 45 23 39 32 39C41 39 48 45 48 58Z" fill="#F97316" stroke="#C2410C" stroke-width="2.5"/><path d="M21 42L42 56" stroke="#EA580C" stroke-width="3"/><g class="svg-bob"><circle cx="32" cy="24" r="14" fill="#FDE68A" stroke="#D97706" stroke-width="2.2"/><circle cx="27" cy="23" r="2.2" fill="#1E293B"/><circle cx="37" cy="23" r="2.2" fill="#1E293B"/><path d="M28 29C30 31.5 34 31.5 36 29" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></g></svg>`,
+        soldier: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 58C16 45 23 39 32 39C41 39 48 45 48 58Z" fill="#15803D" stroke="#14532D" stroke-width="2.5"/><g class="svg-bob"><circle cx="32" cy="26" r="13" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><path d="M17 22C17 12 24 8 32 8C40 8 47 12 47 22H17Z" fill="#16A34A" stroke="#14532D" stroke-width="2.5"/><polygon class="svg-star" points="32,12 33.8,15.8 38,16.4 35,19.2 35.7,23.2 32,21.2 28.3,23.2 29,19.2 26,16.4 30.2,15.8" fill="#FACC15"/><circle cx="27" cy="27" r="2.1" fill="#1E293B"/><circle cx="37" cy="27" r="2.1" fill="#1E293B"/><path d="M28 32.5C30 34.5 34 34.5 36 32.5" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></g></svg>`,
+        lid: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g class="svg-lid"><circle cx="32" cy="18" r="6" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/><path d="M10 44C10 29 19 22 32 22C45 22 54 29 54 44H10Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.8"/><path d="M20 33C23 28 28 26 32 26" stroke="#E0F2FE" stroke-width="3" stroke-linecap="round"/><rect x="6" y="43" width="52" height="7" rx="3.5" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.5"/></g></svg>`,
+        phan: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g class="svg-bob"><path d="M10 22H54L46 34H18L10 22Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="22" rx="22" ry="5" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/><rect x="26" y="34" width="12" height="12" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/><path d="M18 54L24 46H40L46 54H18Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/></g></svg>`,
+        hermit: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 58C18 44 24 38 32 38C40 38 46 44 46 58Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/><line class="svg-staff" x1="53" y1="16" x2="53" y2="58" stroke="#78350F" stroke-width="4" stroke-linecap="round"/><g class="svg-bob"><circle cx="32" cy="24" r="12.5" fill="#FDE68A" stroke="#B45309" stroke-width="2"/><path d="M23 13C26 7 38 7 41 13" fill="#B45309" stroke="#78350F" stroke-width="2.2"/><path d="M22 29C22 38 27 44 32 45C37 44 42 38 42 29Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/><circle cx="27.5" cy="22.5" r="2" fill="#1E293B"/><circle cx="36.5" cy="22.5" r="2" fill="#1E293B"/></g></svg>`,
+        basin: `<svg class="thai-svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 26H54L48 50C47 53 43 55 32 55C21 55 17 53 16 50L10 26Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="32" cy="26" rx="22" ry="7" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.8"/><path class="svg-wave" d="M18 26C22 23 27 28 32 25C37 22 42 28 46 25" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="32" cy="26" rx="24" ry="8" stroke="#38BDF8" stroke-width="1.5" opacity="0.5"/></svg>`
+      };
+
+      // --- DATA: 44 Thai Consonants ---
+      const CONSONANTS = [
+        { ch: "ก", name: "ไก่", read: "กอ", cls: "mid", emoji: "🐔" },
+        { ch: "ข", name: "ไข่", read: "ขอ", cls: "high", emoji: "🥚" },
+        { ch: "ฃ", name: "ฃวด", speakName: "ขวด", read: "ขอ", cls: "high", emoji: "🍾" },
+        { ch: "ค", name: "ควาย", read: "คอ", cls: "low", emoji: "🐃" },
+        { ch: "ฅ", name: "ฅน", speakName: "คน", read: "คอ", cls: "low", emoji: "🧑" },
+        { ch: "ฆ", name: "ระฆัง", read: "คอ", cls: "low", emoji: "🔔" },
+        { ch: "ง", name: "งู", read: "งอ", cls: "low", emoji: "🐍" },
+        { ch: "จ", name: "จาน", read: "จอ", cls: "mid", emoji: "🍽️" },
+        { ch: "ฉ", name: "ฉิ่ง", read: "ฉอ", cls: "high", emoji: SVG_ICONS.ching },
+        { ch: "ช", name: "ช้าง", read: "ชอ", cls: "low", emoji: "🐘" },
+        { ch: "ซ", name: "โซ่", read: "ซอ", cls: "low", emoji: "⛓️" },
+        { ch: "ฌ", name: "เฌอ", speakName: "เชอ", read: "ชอ", cls: "low", emoji: "🌳" },
+        { ch: "ญ", name: "หญิง", read: "ยอ", cls: "low", emoji: "👧" },
+        { ch: "ฎ", name: "ชฎา", speakName: "ชะดา", read: "ดอ", cls: "mid", emoji: "👑" },
+        { ch: "ฏ", name: "ปฏัก", speakName: "ปะตัก", read: "ตอ", cls: "mid", emoji: "🔱" },
+        { ch: "ฐ", name: "ฐาน", read: "ถอ", cls: "high", emoji: "🏛️" },
+        { ch: "ฑ", name: "มณโฑ", speakName: "มนโท", read: "ทอ", cls: "low", emoji: "👸" },
+        { ch: "ฒ", name: "ผู้เฒ่า", read: "ทอ", cls: "low", emoji: "👴" },
+        { ch: "ณ", name: "เณร", read: "นอ", cls: "low", emoji: SVG_ICONS.nen },
+        { ch: "ด", name: "เด็ก", read: "ดอ", cls: "mid", emoji: "🧒" },
+        { ch: "ต", name: "เต่า", read: "ตอ", cls: "mid", emoji: "🐢" },
+        { ch: "ถ", name: "ถุง", read: "ถอ", cls: "high", emoji: "🛍️" },
+        { ch: "ท", name: "ทหาร", read: "ทอ", cls: "low", emoji: SVG_ICONS.soldier },
+        { ch: "ธ", name: "ธง", read: "ทอ", cls: "low", emoji: "🚩" },
+        { ch: "น", name: "หนู", read: "นอ", cls: "low", emoji: "🐭" },
+        { ch: "บ", name: "ใบไม้", read: "บอ", cls: "mid", emoji: "🍃" },
+        { ch: "ป", name: "ปลา", read: "ปอ", cls: "mid", emoji: "🐟" },
+        { ch: "ผ", name: "ผึ้ง", read: "ผอ", cls: "high", emoji: "🐝" },
+        { ch: "ฝ", name: "ฝา", read: "ฝอ", cls: "high", emoji: SVG_ICONS.lid },
+        { ch: "พ", name: "พาน", read: "พอ", cls: "low", emoji: SVG_ICONS.phan },
+        { ch: "ฟ", name: "ฟัน", read: "ฟอ", cls: "low", emoji: "🦷" },
+        { ch: "ภ", name: "สำเภา", read: "พอ", cls: "low", emoji: "⛵" },
+        { ch: "ม", name: "ม้า", read: "มอ", cls: "low", emoji: "🐴" },
+        { ch: "ย", name: "ยักษ์", read: "ยอ", cls: "low", emoji: "👹" },
+        { ch: "ร", name: "เรือ", read: "รอ", cls: "low", emoji: "🚣" },
+        { ch: "ล", name: "ลิง", read: "ลอ", cls: "low", emoji: "🐒" },
+        { ch: "ว", name: "แหวน", read: "วอ", cls: "low", emoji: "💍" },
+        { ch: "ศ", name: "ศาลา", read: "สอ", cls: "high", emoji: "⛺" },
+        { ch: "ษ", name: "ฤๅษี", speakName: "รือสี", read: "สอ", cls: "high", emoji: SVG_ICONS.hermit },
+        { ch: "ส", name: "เสือ", read: "สอ", cls: "high", emoji: "🐯" },
+        { ch: "ห", name: "หีบ", read: "หอ", cls: "high", emoji: "🧰" },
+        { ch: "ฬ", name: "จุฬา", speakName: "จุลา", read: "ลอ", cls: "low", emoji: "🪁" },
+        { ch: "อ", name: "อ่าง", read: "ออ", cls: "mid", emoji: SVG_ICONS.basin },
+        { ch: "ฮ", name: "นกฮูก", read: "ฮอ", cls: "low", emoji: "🦉" }
+      ];
+
+      const CLS_LABEL = {
+        mid: "อักษรกลาง",
+        high: "อักษรสูง",
+        low: "อักษรต่ำ"
+      };
+
+      // --- DATA: 28 Thai Vowels (speakName uses "สะ หระ" for natural native 2-syllable low-tone TTS) ---
+      const VOWELS = [
+        { sym: "◌ะ", name: "สระ อะ", speakName: "สะ หระ อะ", sound: "อะ", type: "short", ex: "กะ", pos: "after", form: "ะ" },
+        { sym: "◌า", name: "สระ อา", speakName: "สะ หระ อา", sound: "อา", type: "long", ex: "กา", pos: "after", form: "า" },
+        { sym: "◌ิ", name: "สระ อิ", speakName: "สะ หระ อิ", sound: "อิ", type: "short", ex: "กิ", pos: "above", form: "ิ" },
+        { sym: "◌ี", name: "สระ อี", speakName: "สะ หระ อี", sound: "อี", type: "long", ex: "มี", pos: "above", form: "ี" },
+        { sym: "◌ึ", name: "สระ อึ", speakName: "สะ หระ อึ", sound: "อึ", type: "short", ex: "อึ", pos: "above", form: "ึ" },
+        { sym: "◌ือ", name: "สระ อือ", speakName: "สะ หระ อือ", sound: "อือ", type: "long", ex: "มือ", pos: "above_after", form: "ือ" },
+        { sym: "◌ุ", name: "สระ อุ", speakName: "สะ หระ อุ", sound: "อุ", type: "short", ex: "ดุ", pos: "below", form: "ุ" },
+        { sym: "◌ู", name: "สระ อู", speakName: "สะ หระ อู", sound: "อู", type: "long", ex: "ปู", pos: "below", form: "ู" },
+        { sym: "เ◌ะ", name: "สระ เอะ", speakName: "สะ หระ เอะ", sound: "เอะ", type: "short", ex: "เกะ", pos: "wrap", pre: "เ", post: "ะ" },
+        { sym: "เ◌", name: "สระ เอ", speakName: "สะ หระ เอ", sound: "เอ", type: "long", ex: "เก", pos: "before", form: "เ" },
+        { sym: "แ◌ะ", name: "สระ แอะ", speakName: "สะ หระ แอะ", sound: "แอะ", type: "short", ex: "แกะ", pos: "wrap", pre: "แ", post: "ะ" },
+        { sym: "แ◌", name: "สระ แอ", speakName: "สะ หระ แอ", sound: "แอ", type: "long", ex: "แก", pos: "before", form: "แ" },
+        { sym: "โ◌ะ", name: "สระ โอะ", speakName: "สะ หระ โอะ", sound: "โอะ", type: "short", ex: "โกะ", pos: "wrap", pre: "โ", post: "ะ" },
+        { sym: "โ◌", name: "สระ โอ", speakName: "สะ หระ โอ", sound: "โอ", type: "long", ex: "โต", pos: "before", form: "โ" },
+        { sym: "เ◌าะ", name: "สระ เอาะ", speakName: "สะ หระ เอาะ", sound: "เอาะ", type: "short", ex: "เกาะ", pos: "wrap", pre: "เ", post: "าะ" },
+        { sym: "◌อ", name: "สระ ออ", speakName: "สะ หระ ออ", sound: "ออ", type: "long", ex: "รอ", pos: "after", form: "อ" },
+        { sym: "เ◌อะ", name: "สระ เออะ", speakName: "สะ หระ เออะ", sound: "เออะ", type: "short", ex: "เลอะ", pos: "wrap", pre: "เ", post: "อะ" },
+        { sym: "เ◌อ", name: "สระ เออ", speakName: "สะ หระ เออ", sound: "เออ", type: "long", ex: "เจอ", pos: "wrap", pre: "เ", post: "อ" },
+        { sym: "เ◌ียะ", name: "สระ เอียะ", speakName: "สะ หระ เอียะ", sound: "เอียะ", type: "short", ex: "เปียะ", pos: "wrap", pre: "เ", post: "ียะ" },
+        { sym: "เ◌ีย", name: "สระ เอีย", speakName: "สะ หระ เอีย", sound: "เอีย", type: "long", ex: "เสีย", pos: "wrap", pre: "เ", post: "ีย" },
+        { sym: "เ◌ือะ", name: "สระ เอือะ", speakName: "สะ หระ เอือะ", sound: "เอือะ", type: "short", ex: "เกือะ", pos: "wrap", pre: "เ", post: "ือะ" },
+        { sym: "เ◌ือ", name: "สระ เอือ", speakName: "สะ หระ เอือ", sound: "เอือ", type: "long", ex: "เรือ", pos: "wrap", pre: "เ", post: "ือ" },
+        { sym: "◌ัวะ", name: "สระ อัวะ", speakName: "สะ หระ อัวะ", sound: "อัวะ", type: "short", ex: "ผัวะ", pos: "after", form: "ัวะ" },
+        { sym: "◌ัว", name: "สระ อัว", speakName: "สะ หระ อัว", sound: "อัว", type: "long", ex: "วัว", pos: "after", form: "ัว" },
+        { sym: "◌ำ", name: "สระ อำ", speakName: "สะ หระ อำ", sound: "อำ", type: "special", ex: "ดำ", pos: "after", form: "ำ" },
+        { sym: "ใ◌", name: "สระ ใอ", speakName: "สะ หระ ไอ, ไม้ม้วน", sound: "ไอ", type: "special", ex: "ใจ", pos: "before", form: "ใ" },
+        { sym: "ไ◌", name: "สระ ไอ", speakName: "สะ หระ ไอ, ไม้มลาย", sound: "ไอ", type: "special", ex: "ไป", pos: "before", form: "ไ" },
+        { sym: "เ◌า", name: "สระ เอา", speakName: "สะ หระ เอา", sound: "เอา", type: "special", ex: "เกา", pos: "wrap", pre: "เ", post: "า" }
+      ];
+
+      const VTYPE_LABEL = {
+        short: { text: "เสียงสั้น", cls: "badge-short" },
+        long: { text: "เสียงยาว", cls: "badge-long" },
+        special: { text: "สระเกิน", cls: "badge-special" }
+      };
+
+      const GUIDED_WORDS = [
+        { c: "ก", vIdx: 1, word: "กา", read: "กอ อา กา", emoji: "🐦‍⬛" },
+        { c: "ต", vIdx: 1, word: "ตา", read: "ตอ อา ตา", emoji: "👁️" },
+        { c: "ม", vIdx: 1, word: "มา", read: "มอ อา มา", emoji: "🏃" },
+        { c: "ม", vIdx: 3, word: "มี", read: "มอ อี มี", emoji: "✨" },
+        { c: "ด", vIdx: 3, word: "ดี", read: "ดอ อี ดี", emoji: "👍" },
+        { c: "ป", vIdx: 7, word: "ปู", read: "ปอ อู ปู", emoji: "🦀" },
+        { c: "ง", vIdx: 7, word: "งู", read: "งอ อู งู", emoji: "🐍" },
+        { c: "ห", vIdx: 7, word: "หู", read: "หอ อู หู", emoji: "👂" },
+        { c: "ต", vIdx: 13, word: "โต", read: "ตอ โอ โต", emoji: "🪴" },
+        { c: "บ", vIdx: 13, word: "โบ", read: "บอ โอ โบ", emoji: "🎀" },
+        { c: "จ", vIdx: 25, word: "ใจ", read: "จอ ไอ ใจ", emoji: "❤️" },
+        { c: "ป", vIdx: 26, word: "ไป", read: "ปอ ไอ ไป", emoji: "🚶" },
+        { c: "ด", vIdx: 24, word: "ดำ", read: "ดอ อำ ดำ", emoji: "⚫" },
+        { c: "ม", vIdx: 5, word: "มือ", read: "มอ อือ มือ", emoji: "✋" },
+        { c: "ว", vIdx: 23, word: "วัว", read: "วอ อัว วัว", emoji: "🐄" },
+        { c: "ร", vIdx: 21, word: "เรือ", read: "รอ เอือ เรือ", emoji: "⛵" }
+      ];
+
+      // --- DATA: 5-10 Everyday Real-Life Words per Vowel (index 0..27) ---
+      const VOWEL_EXAMPLES = {
+        0: [ // ◌ะ
+          { c: "ก", emoji: "⏱️", hint: "กะเวลา" },
+          { c: "ข", emoji: "💬", hint: "ขะ (คะ)" },
+          { c: "จ", emoji: "👉", hint: "จะไป" },
+          { c: "ป", emoji: "🩹", hint: "ปะยาง" },
+          { c: "ม", emoji: "🥭", hint: "มะม่วง" },
+          { c: "ย", emoji: "✨", hint: "เยอะแยะ" },
+          { c: "ร", emoji: "🔔", hint: "ระฆัง" },
+          { c: "ล", emoji: "🧊", hint: "ละลาย" }
+        ],
+        1: [ // ◌า
+          { c: "ก", emoji: "🐦‍⬛", hint: "อีกา" },
+          { c: "ข", emoji: "🦵", hint: "ขา" },
+          { c: "ต", emoji: "👁️", hint: "ดวงตา" },
+          { c: "น", emoji: "🌾", hint: "ทุ่งนา" },
+          { c: "ป", emoji: "⚾", hint: "ปาบอล" },
+          { c: "ม", emoji: "🏃", hint: "มาหา" },
+          { c: "ย", emoji: "💊", hint: "ยารักษา" },
+          { c: "ล", emoji: "👋", hint: "ลาก่อน" }
+        ],
+        2: [ // ◌ิ
+          { c: "ต", emoji: "💬", hint: "ติชม" },
+          { c: "บ", emoji: "🍞", hint: "บิขนม" },
+          { c: "ม", emoji: "🤝", hint: "มิตร" },
+          { c: "ล", emoji: "🌼", hint: "มะลิ" },
+          { c: "ว", emoji: "📚", hint: "วิชา" },
+          { c: "ส", emoji: "🙋", hint: "มาสิ" }
+        ],
+        3: [ // ◌ี
+          { c: "ช", emoji: "🙏", hint: "แม่ชี" },
+          { c: "ด", emoji: "👍", hint: "ดีใจ" },
+          { c: "ต", emoji: "🥁", hint: "ตีกลอง" },
+          { c: "ท", emoji: "☝️", hint: "ทีละคน" },
+          { c: "ป", emoji: "📅", hint: "ปีใหม่" },
+          { c: "ม", emoji: "✨", hint: "มีของ" },
+          { c: "ร", emoji: "🥚", hint: "วงรี" },
+          { c: "ส", emoji: "🎨", hint: "สีสวย" }
+        ],
+        4: [ // ◌ึ
+          { c: "ค", emoji: "🎉", hint: "คึกคัก" },
+          { c: "ด", emoji: "🌙", hint: "ตอนดึก" },
+          { c: "ต", emoji: "🏢", hint: "ตึกสูง" },
+          { c: "น", emoji: "💭", hint: "นึกออก" },
+          { c: "ห", emoji: "😏", hint: "หึหึ" },
+          { c: "อ", emoji: "💩", hint: "อึ" }
+        ],
+        5: [ // ◌ือ
+          { c: "ก", emoji: "🐛", hint: "กิ้งกือ" },
+          { c: "ค", emoji: "❓", hint: "คืออะไร" },
+          { c: "ถ", emoji: "👜", hint: "ถือของ" },
+          { c: "ม", emoji: "✋", hint: "มือ" },
+          { c: "ร", emoji: "🔍", hint: "รื้อค้น" },
+          { c: "ฮ", emoji: "😮", hint: "ฮือฮา" }
+        ],
+        6: [ // ◌ุ
+          { c: "จ", emoji: "🍽️", hint: "กินจุ" },
+          { c: "ด", emoji: "🐕", hint: "สุนัขดุ" },
+          { c: "ต", emoji: "🧸", hint: "ตุ๊กตา" },
+          { c: "ท", emoji: "🍈", hint: "ทุเรียน" },
+          { c: "ผ", emoji: "🪵", hint: "ไม้ผุ" },
+          { c: "พ", emoji: "🎆", hint: "พุทรา" },
+          { c: "ล", emoji: "🏃", hint: "ลุยเลย" }
+        ],
+        7: [ // ◌ู
+          { c: "ง", emoji: "🐍", hint: "งู" },
+          { c: "ช", emoji: "🙌", hint: "ชูมือ" },
+          { c: "ด", emoji: "👀", hint: "ดูทีวี" },
+          { c: "ถ", emoji: "🧹", hint: "ถูบ้าน" },
+          { c: "ป", emoji: "🦀", hint: "ปูทะเล" },
+          { c: "ฟ", emoji: "☁️", hint: "ฟูฟ่อง" },
+          { c: "ร", emoji: "🕳️", hint: "รูปู" },
+          { c: "ห", emoji: "👂", hint: "ใบหู" }
+        ],
+        8: [ // เ◌ะ
+          { c: "ก", emoji: "🚧", hint: "เกะกะ" },
+          { c: "ต", emoji: "⚽", hint: "เตะบอล" },
+          { c: "ท", emoji: "💦", hint: "เละเทะ" },
+          { c: "บ", emoji: "😢", hint: "เบะปาก" },
+          { c: "ล", emoji: "🫠", hint: "เละเทะ" },
+          { c: "อ", emoji: "📢", hint: "เอะอะ" }
+        ],
+        9: [ // เ◌
+          { c: "ก", emoji: "😈", hint: "เกเร" },
+          { c: "ข", emoji: "👀", hint: "ตาเข" },
+          { c: "ซ", emoji: "💫", hint: "เดินเซ" },
+          { c: "ท", emoji: "🫗", hint: "เทน้ำ" },
+          { c: "ม", emoji: "☀️", hint: "เมษา" },
+          { c: "ว", emoji: "⏰", hint: "เวลา" },
+          { c: "ฮ", emoji: "🎉", hint: "เฮฮา" }
+        ],
+        10: [ // แ◌ะ
+          { c: "ก", emoji: "🐑", hint: "ลูกแกะ" },
+          { c: "ค", emoji: "👂", hint: "แคะหู" },
+          { c: "ฉ", emoji: "🌧️", hint: "เปียกแฉะ" },
+          { c: "ต", emoji: "👆", hint: "แตะเบาๆ" },
+          { c: "พ", emoji: "🐐", hint: "แพะ" },
+          { c: "ย", emoji: "🎁", hint: "เยอะแยะ" },
+          { c: "ว", emoji: "🏠", hint: "แวะบ้าน" }
+        ],
+        11: [ // แ◌
+          { c: "ก", emoji: "🧓", hint: "คุณตาแก" },
+          { c: "ค", emoji: "🌸", hint: "ดอกแค" },
+          { c: "จ", emoji: "🔑", hint: "กุญแจ" },
+          { c: "บ", emoji: "🖐️", hint: "แบมือ" },
+          { c: "พ", emoji: "🛶", hint: "ล่องแพ" },
+          { c: "ล", emoji: "❤️", hint: "ดูแล" },
+          { c: "ห", emoji: "🕸️", hint: "ทอดแห" }
+        ],
+        12: [ // โ◌ะ
+          { c: "ก", emoji: "😅", hint: "โก๊ะ" },
+          { c: "ป", emoji: "🩹", hint: "โปะยา" },
+          { c: "ผ", emoji: "💥", hint: "โผะผะ" },
+          { c: "พ", emoji: "🍂", hint: "โพะพะ" },
+          { c: "ล", emoji: "📦", hint: "โละของ" },
+          { c: "อ", emoji: "😮", hint: "โอ๊ะโอ" }
+        ],
+        13: [ // โ◌
+          { c: "ก", emoji: "📦", hint: "โกดัง" },
+          { c: "ค", emoji: "🐄", hint: "แม่โค" },
+          { c: "ต", emoji: "🪴", hint: "ตัวโต" },
+          { c: "ท", emoji: "📞", hint: "โทรหา" },
+          { c: "บ", emoji: "🎀", hint: "ผูกโบ" },
+          { c: "ม", emoji: "😠", hint: "โมโห" },
+          { c: "ร", emoji: "🥞", hint: "โรตี" },
+          { c: "อ", emoji: "🍊", hint: "ส้มโอ" }
+        ],
+        14: [ // เ◌าะ
+          { c: "ก", emoji: "🏝️", hint: "เกาะ" },
+          { c: "ค", emoji: "🚪", hint: "เคาะประตู" },
+          { c: "ง", emoji: "🔴", hint: "ลูกเงาะ" },
+          { c: "จ", emoji: "🕳️", hint: "เจาะรู" },
+          { c: "ป", emoji: "💧", hint: "เปาะแปะ" },
+          { c: "ย", emoji: "😜", hint: "เยาะเย้ย" },
+          { c: "ห", emoji: "🦸", hint: "เหาะ" }
+        ],
+        15: [ // ◌อ
+          { c: "ก", emoji: "🎋", hint: "กอไผ่" },
+          { c: "ข", emoji: "🙏", hint: "ขอพร" },
+          { c: "ค", emoji: "🦒", hint: "ลำคอ" },
+          { c: "ง", emoji: "💪", hint: "แขนงอ" },
+          { c: "จ", emoji: "📺", hint: "หน้าจอ" },
+          { c: "ป", emoji: "🌿", hint: "ต้นปอ" },
+          { c: "ร", emoji: "⏳", hint: "รอคอย" },
+          { c: "ห", emoji: "🗼", hint: "หอคอย" }
+        ],
+        16: [ // เ◌อะ
+          { c: "จ", emoji: "👋", hint: "เจอะกัน" },
+          { c: "ช", emoji: "😤", hint: "เชอะ" },
+          { c: "ท", emoji: "🐘", hint: "เทอะทะ" },
+          { c: "ผ", emoji: "😳", hint: "เผอะ" },
+          { c: "ย", emoji: "🎉", hint: "เยอะแยะ" },
+          { c: "ล", emoji: "🎨", hint: "เลอะเทอะ" }
+        ],
+        17: [ // เ◌อ
+          { c: "จ", emoji: "🤝", hint: "เจอกัน" },
+          { c: "ซ", emoji: "😵", hint: "เซ่อซ่า" },
+          { c: "ธ", emoji: "👧", hint: "เธอ" },
+          { c: "บ", emoji: "📱", hint: "เบอร์โทร" },
+          { c: "ล", emoji: "💎", hint: "เลอค่า" },
+          { c: "อ", emoji: "👍", hint: "เออออ" }
+        ],
+        18: [ // เ◌ียะ
+          { c: "ก", emoji: "🩴", hint: "รองเท้าเกี๊ยะ" },
+          { c: "จ", emoji: "🍜", hint: "เจี๊ยะ" },
+          { c: "ป", emoji: "🥮", hint: "ขนมเปี๊ยะ" },
+          { c: "ผ", emoji: "💥", hint: "เผียะ" },
+          { c: "พ", emoji: "👏", hint: "เพียะ" }
+        ],
+        19: [ // เ◌ีย
+          { c: "ก", emoji: "⚙️", hint: "เกียร์" },
+          { c: "ช", emoji: "📣", hint: "เชียร์" },
+          { c: "ต", emoji: "📏", hint: "ตัวเตี้ย" },
+          { c: "ป", emoji: "👧", hint: "ถักเปีย" },
+          { c: "ล", emoji: "🍦", hint: "เลียไอติม" },
+          { c: "ส", emoji: "🗑️", hint: "ของเสีย" }
+        ],
+        20: [ // เ◌ือะ
+          { c: "ก", emoji: "🌱", hint: "เกือะ" },
+          { c: "ข", emoji: "🌿", hint: "เขือะ" },
+          { c: "ต", emoji: "🪵", hint: "เตือะ" },
+          { c: "บ", emoji: "🍃", hint: "เบือะ" },
+          { c: "ม", emoji: "💧", hint: "เมือะ" }
+        ],
+        21: [ // เ◌ือ
+          { c: "ข", emoji: "🍆", hint: "มะเขือ" },
+          { c: "จ", emoji: "💧", hint: "เจือจาง" },
+          { c: "บ", emoji: "😑", hint: "เบื่อ" },
+          { c: "ร", emoji: "⛵", hint: "เรือใบ" },
+          { c: "ส", emoji: "🐯", hint: "เสือ" },
+          { c: "อ", emoji: "🤲", hint: "เอื้อเฟื้อ" }
+        ],
+        22: [ // ◌ัวะ
+          { c: "ก", emoji: "🎋", hint: "กัวะ" },
+          { c: "จ", emoji: "🥁", hint: "จัวะ" },
+          { c: "ด", emoji: "🎵", hint: "ดัวะ" },
+          { c: "ผ", emoji: "💥", hint: "ผัวะ" },
+          { c: "ย", emoji: "😠", hint: "ยัวะ" }
+        ],
+        23: [ // ◌ัว
+          { c: "ค", emoji: "🍳", hint: "คั่ว" },
+          { c: "ง", emoji: "🐄", hint: "งัว" },
+          { c: "ต", emoji: "🧍", hint: "ตัวเรา" },
+          { c: "บ", emoji: "🪷", hint: "ดอกบัว" },
+          { c: "ม", emoji: "👓", hint: "ตามัว" },
+          { c: "ร", emoji: "🥁", hint: "ตีรัว" },
+          { c: "ว", emoji: "🐮", hint: "แม่วัว" },
+          { c: "ห", emoji: "🗣️", hint: "ศีรษะ" }
+        ],
+        24: [ // ◌ำ
+          { c: "ก", emoji: "✊", hint: "กำมือ" },
+          { c: "ข", emoji: "😂", hint: "ขำขัน" },
+          { c: "ค", emoji: "💬", hint: "คำพูด" },
+          { c: "จ", emoji: "🧠", hint: "จดจำ" },
+          { c: "ด", emoji: "⚫", hint: "สีดำ" },
+          { c: "ต", emoji: "🥗", hint: "ตำส้มตำ" },
+          { c: "ท", emoji: "📝", hint: "ทำการบ้าน" },
+          { c: "ร", emoji: "💃", hint: "รำไทย" }
+        ],
+        25: [ // ใ◌
+          { c: "จ", emoji: "❤️", hint: "หัวใจ" },
+          { c: "ด", emoji: "❓", hint: "สิ่งใด" },
+          { c: "น", emoji: "📦", hint: "ข้างใน" },
+          { c: "บ", emoji: "🍃", hint: "ใบไม้" },
+          { c: "ย", emoji: "🕸️", hint: "ใยแมงมุม" },
+          { c: "ส", emoji: "💧", hint: "น้ำใส" }
+        ],
+        26: [ // ไ◌
+          { c: "ก", emoji: "🐔", hint: "ไก่" },
+          { c: "ข", emoji: "🔑", hint: "ไขกุญแจ" },
+          { c: "ต", emoji: "🫀", hint: "ไต" },
+          { c: "ท", emoji: "🇹🇭", hint: "คนไทย" },
+          { c: "ป", emoji: "🚶", hint: "เดินไป" },
+          { c: "ฟ", emoji: "🔥", hint: "กองไฟ" },
+          { c: "ว", emoji: "⚡", hint: "ว่องไว" },
+          { c: "ห", emoji: "🏺", hint: "ไห" }
+        ],
+        27: [ // เ◌า
+          { c: "ก", emoji: "🤚", hint: "เกาหลัง" },
+          { c: "ข", emoji: "⛰️", hint: "ภูเขา" },
+          { c: "ง", emoji: "👤", hint: "เงา" },
+          { c: "ต", emoji: "🍳", hint: "เตาไฟ" },
+          { c: "ท", emoji: "🐘", hint: "สีเทา" },
+          { c: "บ", emoji: "🪶", hint: "เบาหวิว" },
+          { c: "ม", emoji: "😵", hint: "เมารถ" },
+          { c: "ร", emoji: "👫", hint: "พวกเรา" },
+          { c: "ส", emoji: "🚩", hint: "เสาธง" }
+        ]
+      };
+
+      // --- DATA: 16 Stickers ---
+      const STICKERS = [
+        { id: "s1", icon: "🦉", name: "นกฮูกคนเก่ง", hint: "ปลดล็อกเมื่อฝึกครบ" },
+        { id: "s2", icon: "🐔", name: "ลูกเจี๊ยบขยัน", hint: "สะสมจากการฝึก" },
+        { id: "s3", icon: "🐘", name: "ช้างน้อยใจดี", hint: "สะสมจากการฝึก" },
+        { id: "s4", icon: "🐢", name: "เต่าน้อยอดทน", hint: "สะสมจากการฝึก" },
+        { id: "s5", icon: "🐝", name: "ผึ้งน้อยขยัน", hint: "สะสมจากการฝึก" },
+        { id: "s6", icon: "🐬", name: "โลมาแสนรู้", hint: "สะสมจากการฝึก" },
+        { id: "s7", icon: "⭐", name: "ดาวประกายแสง", hint: "สะสมจากการฝึก" },
+        { id: "s8", icon: "🌈", name: "สายรุ้งแสนสวย", hint: "สะสมจากการฝึก" },
+        { id: "s9", icon: "🚀", name: "จรวดสายฟ้า", hint: "สะสมจากการฝึก" },
+        { id: "s10", icon: "🪷", name: "ดอกบัวสดใส", hint: "สะสมจากการฝึก" },
+        { id: "s11", icon: "💖", name: "หัวใจอบอุ่น", hint: "สะสมจากการฝึก" },
+        { id: "s12", icon: "⛵", name: "เรือใบผจญภัย", hint: "สะสมจากการฝึก" },
+        { id: "s13", icon: "🎸", name: "กีตาร์หรรษา", hint: "สะสมจากการฝึก" },
+        { id: "s14", icon: "🍦", name: "ไอศกรีมแสนอร่อย", hint: "สะสมจากการฝึก" },
+        { id: "s15", icon: "👑", name: "มงกุฎคนเก่ง", hint: "สะสมจากการฝึก" },
+        { id: "s16", icon: "🏆", name: "ถ้วยรางวัลยอดเยี่ยม", hint: "สะสมจากการฝึก" }
+      ];
+
+      // --- STATE ---
+      const STORAGE_KEY = "keng_thai_history_v1";
+      const STICKER_STORAGE_KEY = "keng_thai_stickers_v1";
+      let speechRate = 0.85;
+      let selectedConsonant = CONSONANTS[0];
+      let selectedVowel = VOWELS[1];
+      let currentCFilter = "all";
+      let currentVFilter = "all";
+      let historyLog = loadHistory();
+      let stickerState = loadStickerState();
+
+      let fcDeck = [];
+      let fcIndex = 0;
+      let fcMastered = new Set();
+
+      // Minigame state
+      let gameScore = 0;
+      let gameStreak = 0;
+      let gameTarget = null;
+      let gameChoices = [];
+      let gameAnswered = false;
+
+      // Web Audio context for offline sound effects
+      let audioCtx = null;
+      function playChime(type) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === "pop") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else if (type === "success") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.09);
+            osc.frequency.setValueAtTime(783.99, now + 0.18);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          } else if (type === "wrong") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(280, now);
+            osc.frequency.linearRampToValueAtTime(210, now + 0.18);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.22);
+          }
+        } catch (e) {}
+      }
+
+      // Speech synthesis
+      const waveBars = document.getElementById("waveBars");
+      const audioStatusText = document.getElementById("audioStatusText");
+      const voiceSupportNote = document.getElementById("voiceSupportNote");
+      let thaiVoice = null;
+
+      function detectThaiVoice() {
+        if (!("speechSynthesis" in window)) {
+          voiceSupportNote.textContent = "โหมดเอฟเฟกต์เสียง (เบราว์เซอร์นี้ไม่รองรับเสียงพูด)";
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        const thVoices = voices.filter(v => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("th"));
+        thaiVoice =
+          thVoices.find(v => /kanya|narisa|premwadee|niwat|enhanced|premium|natural/i.test(v.name || "")) ||
+          thVoices.find(v => v.localService) ||
+          thVoices[0] ||
+          null;
+        if (voices.length > 0 && !thaiVoice) {
+          voiceSupportNote.textContent = "ไม่พบเสียงพูดภาษาไทยในอุปกรณ์ ใช้เสียงเอฟเฟกต์แทน";
+        } else if (thaiVoice) {
+          voiceSupportNote.textContent = "พร้อมอ่านออกเสียงภาษาไทย";
+        } else {
+          voiceSupportNote.textContent = "ระบบเสียงพร้อมใช้งาน";
+        }
+      }
+
+      if ("speechSynthesis" in window) {
+        detectThaiVoice();
+        window.speechSynthesis.onvoiceschanged = detectThaiVoice;
+      } else {
+        detectThaiVoice();
+      }
+
+      let speakTimer = null;
+      function speakThai(text, displayLabel) {
+        audioStatusText.textContent = displayLabel || text;
+        playChime("pop");
+
+        if (!("speechSynthesis" in window)) {
+          waveBars.classList.add("speaking");
+          setTimeout(() => waveBars.classList.remove("speaking"), 700);
+          return;
+        }
+
+        if (!thaiVoice) detectThaiVoice();
+
+        try {
+          if (speakTimer) clearTimeout(speakTimer);
+          const synth = window.speechSynthesis;
+          const wasBusy = synth.speaking || synth.pending;
+          if (wasBusy) synth.cancel();
+
+          const doSpeak = () => {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "th-TH";
+            if (thaiVoice) utter.voice = thaiVoice;
+            utter.rate = speechRate;
+            utter.pitch = 1.0;
+
+            utter.onstart = () => waveBars.classList.add("speaking");
+            utter.onend = () => waveBars.classList.remove("speaking");
+            utter.onerror = () => waveBars.classList.remove("speaking");
+
+            synth.speak(utter);
+          };
+
+          if (wasBusy) {
+            speakTimer = setTimeout(doSpeak, 40);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {
+          waveBars.classList.remove("speaking");
+        }
+      }
+
+      // --- STICKER BOOK STORAGE & LOGIC ---
+      function loadStickerState() {
+        try {
+          const raw = localStorage.getItem(STICKER_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.unlocked)) {
+              return { unlocked: parsed.unlocked, points: parsed.points || 0 };
+            }
+          }
+        } catch (e) {}
+        return { unlocked: [], points: 0 };
+      }
+
+      function saveStickerState() {
+        try {
+          localStorage.setItem(STICKER_STORAGE_KEY, JSON.stringify(stickerState));
+        } catch (e) {}
+      }
+
+      function awardStickerPoints(pts) {
+        stickerState.points += pts;
+        const needed = 3; // every 3 points unlocks a new sticker!
+        let newlyUnlocked = null;
+        while (stickerState.points >= needed && stickerState.unlocked.length < STICKERS.length) {
+          stickerState.points -= needed;
+          const nextSticker = STICKERS.find(s => !stickerState.unlocked.includes(s.id));
+          if (nextSticker) {
+            stickerState.unlocked.push(nextSticker.id);
+            newlyUnlocked = nextSticker;
+          } else {
+            break;
+          }
+        }
+        saveStickerState();
+        renderStickers();
+        return newlyUnlocked;
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickerGrid");
+        const countLabel = document.getElementById("stickerCountLabel");
+        const progressFill = document.getElementById("stickerProgressFill");
+        const nextHint = document.getElementById("stickerNextHint");
+
+        const unlockedCount = stickerState.unlocked.length;
+        countLabel.textContent = `สะสมได้ ${unlockedCount} / ${STICKERS.length} ดวง`;
+        progressFill.style.width = Math.round((unlockedCount / STICKERS.length) * 100) + "%";
+
+        if (unlockedCount >= STICKERS.length) {
+          nextHint.textContent = "เก่งมาก! สะสมสติกเกอร์ครบทุกดวงแล้ว 🎉";
+        } else {
+          const remain = 3 - stickerState.points;
+          nextHint.textContent = `อีก ${remain} คะแนน จะได้รับสติกเกอร์ดวงใหม่! (ตอบถูกมินิเกม = 1 คะแนน, ฝึกอ่าน = 1 คะแนน)`;
+        }
+
+        grid.innerHTML = "";
+        STICKERS.forEach((st, idx) => {
+          const isUnlocked = stickerState.unlocked.includes(st.id);
+          const card = document.createElement(isUnlocked ? "button" : "div");
+          if (isUnlocked) card.type = "button";
+          card.className = "sticker-slot " + (isUnlocked ? "unlocked" : "locked");
+          card.innerHTML = `
+            <div class="sticker-art">${st.icon}</div>
+            <div class="sticker-name">${isUnlocked ? st.name : `สติกเกอร์ #${idx + 1}`}</div>
+            <div class="sticker-hint">${isUnlocked ? "แตะเพื่อฟังคำชม ✨" : "ยังไม่ได้ปลดล็อก 🔒"}</div>
+          `;
+          if (isUnlocked) {
+            card.addEventListener("click", () => {
+              card.classList.remove("animate-bounce-pop");
+              void card.offsetWidth;
+              card.classList.add("animate-bounce-pop");
+              speakThai(`เก่งมากจ้า ได้สติกเกอร์ ${st.name}`, `สติกเกอร์: ${st.name} ${st.icon}`);
+            });
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      // --- HISTORY MANAGEMENT ---
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(historyLog.slice(0, 120)));
+        } catch (e) {}
+      }
+
+      function addHistory(category, item, detail, speakText) {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+        historyLog.unshift({
+          id: Date.now() + Math.random(),
+          category,
+          item,
+          detail,
+          speakText,
+          time: timeStr
+        });
+        if (historyLog.length > 120) historyLog.length = 120;
+        saveHistory();
+        renderHistory();
+      }
+
+      // --- NAVIGATION (No speech on tab switch, only gentle UI click sound) ---
+      const navTabs = document.querySelectorAll(".nav-tab");
+      const panels = document.querySelectorAll(".panel");
+
+      navTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.tab;
+          navTabs.forEach(t => t.classList.toggle("active", t === tab));
+          panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + target));
+          if ("speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          waveBars.classList.remove("speaking");
+          playChime("pop");
+        });
+      });
+
+      // Speed toggle (ช้า / ปานกลาง / เร็ว)
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          speechRate = parseFloat(btn.dataset.speed) || 0.85;
+          playChime("pop");
+        });
+      });
+
+      // --- PANEL 1: CONSONANTS ---
+      const consonantGrid = document.getElementById("consonantGrid");
+      const spotChar = document.getElementById("spotChar");
+      const spotTitle = document.getElementById("spotTitle");
+      const spotDetail = document.getElementById("spotDetail");
+
+      function updateConsonantSpotlight(c) {
+        selectedConsonant = c;
+        spotChar.textContent = c.ch;
+        spotChar.classList.remove("animate-bounce-pop");
+        void spotChar.offsetWidth;
+        spotChar.classList.add("animate-bounce-pop");
+        spotTitle.innerHTML = `${c.ch} ${c.name} <span style="font-size:38px; vertical-align:middle; margin-left:6px;">${c.emoji}</span>`;
+        spotDetail.textContent = `อ่านออกเสียงว่า "${c.read}" • หมวด: ${CLS_LABEL[c.cls]}`;
+      }
+
+      function renderConsonants() {
+        consonantGrid.innerHTML = "";
+        const list = currentCFilter === "all"
+          ? CONSONANTS
+          : CONSONANTS.filter(c => c.cls === currentCFilter);
+
+        list.forEach(c => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "letter-card" + (selectedConsonant.ch === c.ch ? " selected" : "");
+          card.innerHTML = `
+            <span class="speaker-mini" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </span>
+            <span class="class-dot dot-${c.cls}" title="${CLS_LABEL[c.cls]}"></span>
+            <span class="letter-char">${c.ch}</span>
+            <span class="letter-emoji">${c.emoji}</span>
+            <span class="letter-word">${c.ch} ${c.name}</span>
+          `;
+          card.addEventListener("click", () => {
+            updateConsonantSpotlight(c);
+            renderConsonants();
+            const phrase = `${c.read} ${c.speakName || c.name}`;
+            speakThai(phrase, `กำลังอ่าน: ${c.ch} ${c.name} (${c.read})`);
+            addHistory("พยัญชนะ", `${c.ch} ${c.name}`, `อ่านว่า ${c.read}`, phrase);
+            awardStickerPoints(1);
+          });
+          consonantGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById("consonantFilters").addEventListener("click", e => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        document.querySelectorAll("#consonantFilters .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCFilter = btn.dataset.filter;
+        renderConsonants();
+      });
+
+      document.getElementById("spotSpeakBtn").addEventListener("click", () => {
+        const c = selectedConsonant;
+        speakThai(`${c.read} ${c.speakName || c.name}`, `กำลังอ่าน: ${c.ch} ${c.name} (${c.read})`);
+      });
+
+      // --- PANEL 2: VOWELS ---
+      const vowelGrid = document.getElementById("vowelGrid");
+      const vSpotChar = document.getElementById("vSpotChar");
+      const vSpotTitle = document.getElementById("vSpotTitle");
+      const vSpotDetail = document.getElementById("vSpotDetail");
+
+      function updateVowelSpotlight(v) {
+        selectedVowel = v;
+        vSpotChar.textContent = v.sym;
+        vSpotChar.classList.remove("animate-bounce-pop");
+        void vSpotChar.offsetWidth;
+        vSpotChar.classList.add("animate-bounce-pop");
+        vSpotTitle.textContent = v.name;
+        vSpotDetail.textContent = `${VTYPE_LABEL[v.type].text} • ตัวอย่างคำ: ${v.ex}`;
+      }
+
+      function renderVowels() {
+        vowelGrid.innerHTML = "";
+        const list = currentVFilter === "all"
+          ? VOWELS
+          : VOWELS.filter(v => v.type === currentVFilter);
+
+        list.forEach(v => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "vowel-card" + (selectedVowel.sym === v.sym ? " selected" : "");
+          const badge = VTYPE_LABEL[v.type];
+          card.innerHTML = `
+            <span class="vowel-symbol">${v.sym}</span>
+            <span class="vowel-name">${v.name}</span>
+            <span class="badge ${badge.cls}">${badge.text}</span>
+            <span class="letter-word">ตัวอย่าง: ${v.ex}</span>
+          `;
+          card.addEventListener("click", () => {
+            updateVowelSpotlight(v);
+            renderVowels();
+            const phrase = `${v.speakName || v.name}, เช่น, ${v.ex}`;
+            speakThai(phrase, `กำลังอ่าน: ${v.name} (เช่น ${v.ex})`);
+            addHistory("สระ", v.sym, `${v.name} (${badge.text})`, phrase);
+            awardStickerPoints(1);
+          });
+          vowelGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById("vowelFilters").addEventListener("click", e => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        document.querySelectorAll("#vowelFilters .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentVFilter = btn.dataset.vfilter;
+        renderVowels();
+      });
+
+      document.getElementById("vSpotSpeakBtn").addEventListener("click", () => {
+        const v = selectedVowel;
+        speakThai(`${v.speakName || v.name}, เช่น, ${v.ex}`, `กำลังอ่าน: ${v.name}`);
+      });
+
+      // --- PANEL 3: SPELLING (Vowel-First) ---
+      const mixConsonant = document.getElementById("mixConsonant");
+      const mixVowel = document.getElementById("mixVowel");
+      const spellingVowelPicker = document.getElementById("spellingVowelPicker");
+      const spellingExamplesTitle = document.getElementById("spellingExamplesTitle");
+      const stageC = document.getElementById("stageC");
+      const stageV = document.getElementById("stageV");
+      const stageResult = document.getElementById("stageResult");
+      const stageCText = document.getElementById("stageCText");
+      const stageCRead = document.getElementById("stageCRead");
+      const stageVText = document.getElementById("stageVText");
+      const stageVRead = document.getElementById("stageVRead");
+      const stageResultText = document.getElementById("stageResultText");
+      const stageResultRead = document.getElementById("stageResultRead");
+      const guidedWordGrid = document.getElementById("guidedWordGrid");
+
+      let spellingVowelIdx = 0; // default: สระ อะ
+
+      function combineThaiWord(cChar, vObj) {
+        if (vObj.pos === "before") return vObj.form + cChar;
+        if (vObj.pos === "wrap") return vObj.pre + cChar + vObj.post;
+        return cChar + vObj.form;
+      }
+
+      function populateMixer() {
+        const mixerConsonants = CONSONANTS.filter(c => !"ฃฅ".includes(c.ch));
+        mixerConsonants.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.ch;
+          opt.textContent = `${c.ch} (${c.read})`;
+          mixConsonant.appendChild(opt);
+        });
+
+        VOWELS.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `${v.sym} (${v.name})`;
+          mixVowel.appendChild(opt);
+        });
+
+        mixConsonant.value = "ก";
+        mixVowel.value = String(spellingVowelIdx);
+        renderSpellingVowelPicker();
+      }
+
+      function renderSpellingVowelPicker() {
+        spellingVowelPicker.innerHTML = "";
+        VOWELS.forEach((v, idx) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "vowel-pick-pill" + (idx === spellingVowelIdx ? " active" : "");
+          pill.innerHTML = `
+            <span class="vp-sym">${v.sym}</span>
+            <span class="vp-snd">${v.sound}</span>
+          `;
+          pill.addEventListener("click", () => {
+            spellingVowelIdx = idx;
+            mixVowel.value = String(idx);
+            const examples = VOWEL_EXAMPLES[idx] || [];
+            if (examples.length > 0) {
+              mixConsonant.value = examples[0].c;
+            }
+            playChime("pop");
+            renderSpellingVowelPicker();
+            updateBlendPreview();
+            renderGuidedWords();
+          });
+          spellingVowelPicker.appendChild(pill);
+        });
+      }
+
+      function updateBlendPreview() {
+        const cChar = mixConsonant.value;
+        const cObj = CONSONANTS.find(c => c.ch === cChar) || CONSONANTS[0];
+        const vObj = VOWELS[parseInt(mixVowel.value, 10)] || VOWELS[0];
+        const combined = combineThaiWord(cObj.ch, vObj);
+
+        stageCText.textContent = cObj.ch;
+        stageCRead.textContent = cObj.read;
+        stageVText.textContent = vObj.sym;
+        stageVRead.textContent = vObj.sound;
+        stageResultText.textContent = combined;
+        stageResultRead.textContent = `${cObj.read} - ${vObj.sound} - ${combined}`;
+        return { cObj, vObj, combined };
+      }
+
+      function animateAndSpeakBlend(cObj, vObj, combined) {
+        [stageC, stageV, stageResult].forEach(el => el.classList.remove("lit"));
+        stageC.classList.add("lit");
+        setTimeout(() => {
+          stageC.classList.remove("lit");
+          stageV.classList.add("lit");
+        }, 420);
+        setTimeout(() => {
+          stageV.classList.remove("lit");
+          stageResult.classList.add("lit");
+        }, 840);
+        setTimeout(() => {
+          stageResult.classList.remove("lit");
+        }, 1500);
+
+        const phrase = `${cObj.read}, ${vObj.sound}, ${combined}`;
+        speakThai(phrase, `สะกดคำ: ${cObj.read} ${vObj.sound} ${combined}`);
+        addHistory("สะกดคำ", combined, `${cObj.read} + ${vObj.sound}`, phrase);
+        awardStickerPoints(1);
+      }
+
+      mixConsonant.addEventListener("change", () => {
+        updateBlendPreview();
+        renderGuidedWords();
+      });
+      mixVowel.addEventListener("change", () => {
+        spellingVowelIdx = parseInt(mixVowel.value, 10) || 0;
+        renderSpellingVowelPicker();
+        updateBlendPreview();
+        renderGuidedWords();
+      });
+
+      document.getElementById("mixSpeakBtn").addEventListener("click", () => {
+        const { cObj, vObj, combined } = updateBlendPreview();
+        animateAndSpeakBlend(cObj, vObj, combined);
+      });
+
+      function renderGuidedWords() {
+        const vIdx = spellingVowelIdx;
+        const vObj = VOWELS[vIdx] || VOWELS[0];
+        const list = VOWEL_EXAMPLES[vIdx] || [];
+        spellingExamplesTitle.textContent = `ตัวอย่างคำ${vObj.name} (${list.length} คำ)`;
+
+        guidedWordGrid.innerHTML = "";
+        list.forEach(item => {
+          const cObj = CONSONANTS.find(c => c.ch === item.c) || CONSONANTS[0];
+          const word = combineThaiWord(cObj.ch, vObj);
+          const readText = `${cObj.read} ${vObj.sound} ${word}`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-chip" + (mixConsonant.value === item.c ? " active-word" : "");
+          btn.innerHTML = `
+            <div style="font-size:38px; line-height:1.15; margin-bottom:4px;">${item.emoji}</div>
+            <div class="w-text">${word}</div>
+            <div class="w-sub">${readText}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">(${item.hint})</div>
+          `;
+          btn.addEventListener("click", () => {
+            mixConsonant.value = item.c;
+            renderGuidedWords();
+            const { cObj: selC, vObj: selV, combined } = updateBlendPreview();
+            animateAndSpeakBlend(selC, selV, combined);
+          });
+          guidedWordGrid.appendChild(btn);
+        });
+      }
+
+      // --- PANEL 4: FLASHCARDS ---
+      const fcDeckSelect = document.getElementById("fcDeckSelect");
+      const fcCard = document.getElementById("fcCard");
+      const fcFrontEmoji = document.getElementById("fcFrontEmoji");
+      const fcFrontMain = document.getElementById("fcFrontMain");
+      const fcBackTitle = document.getElementById("fcBackTitle");
+      const fcBackSub = document.getElementById("fcBackSub");
+      const fcBackNote = document.getElementById("fcBackNote");
+      const fcCounter = document.getElementById("fcCounter");
+      const fcMasteredCount = document.getElementById("fcMasteredCount");
+      const fcProgressFill = document.getElementById("fcProgressFill");
+
+      function buildDeck(type) {
+        if (type === "consonants") {
+          return CONSONANTS.map(c => ({
+            id: "c-" + c.ch,
+            front: c.ch,
+            emoji: c.emoji,
+            backTitle: `${c.ch} ${c.name}`,
+            backSub: `อ่านว่า: ${c.read}`,
+            backNote: CLS_LABEL[c.cls],
+            speak: `${c.read} ${c.speakName || c.name}`
+          }));
+        }
+        if (type === "vowels") {
+          return VOWELS.map(v => ({
+            id: "v-" + v.sym,
+            front: v.sym,
+            emoji: "🔤",
+            backTitle: v.name,
+            backSub: `ตัวอย่างคำ: ${v.ex}`,
+            backNote: VTYPE_LABEL[v.type].text,
+            speak: `${v.speakName || v.name} เช่น ${v.ex}`
+          }));
+        }
+        return GUIDED_WORDS.map(w => ({
+          id: "w-" + w.word,
+          front: w.word,
+          emoji: w.emoji,
+          backTitle: w.word,
+          backSub: `สะกดว่า: ${w.read}`,
+          backNote: "คำประสมพื้นฐาน",
+          speak: w.read
+        }));
+      }
+
+      function loadDeck(type, shuffle) {
+        fcDeck = buildDeck(type);
+        if (shuffle) {
+          for (let i = fcDeck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+          }
+        }
+        fcIndex = 0;
+        fcMastered.clear();
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        if (!fcDeck.length) return;
+        const item = fcDeck[fcIndex];
+        fcCard.classList.remove("flipped");
+        fcFrontEmoji.innerHTML = item.emoji;
+        fcFrontMain.textContent = item.front;
+        fcBackTitle.textContent = item.backTitle;
+        fcBackSub.textContent = item.backSub;
+        fcBackNote.textContent = item.backNote;
+
+        fcCounter.textContent = `ใบที่ ${fcIndex + 1} / ${fcDeck.length}`;
+        fcMasteredCount.textContent = `จำได้แล้ว: ${fcMastered.size}`;
+        const pct = Math.round(((fcIndex + 1) / fcDeck.length) * 100);
+        fcProgressFill.style.width = pct + "%";
+      }
+
+      fcCard.addEventListener("click", () => {
+        fcCard.classList.toggle("flipped");
+        playChime("pop");
+      });
+
+      fcCard.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fcCard.classList.toggle("flipped");
+        }
+      });
+
+      document.getElementById("fcSpeakBtn").addEventListener("click", () => {
+        const item = fcDeck[fcIndex];
+        speakThai(item.speak, `Flashcard: ${item.backTitle}`);
+      });
+
+      document.getElementById("fcGotItBtn").addEventListener("click", () => {
+        const item = fcDeck[fcIndex];
+        fcMastered.add(item.id);
+        playChime("success");
+        addHistory("Flashcards", item.front, `${item.backTitle} (จำได้แล้ว)`, item.speak);
+        awardStickerPoints(1);
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        loadDeck(fcDeckSelect.value, true);
+      });
+
+      fcDeckSelect.addEventListener("change", () => {
+        loadDeck(fcDeckSelect.value, false);
+      });
+
+      // --- PANEL 5: MINIGAME ---
+      const gameModeSelect = document.getElementById("gameModeSelect");
+      const gameScoreEl = document.getElementById("gameScore");
+      const gameStreakEl = document.getElementById("gameStreak");
+      const gameFeedbackEl = document.getElementById("gameFeedback");
+      const gameChoicesEl = document.getElementById("gameChoices");
+
+      function getGamePool(mode) {
+        if (mode === "consonants") {
+          return CONSONANTS.map(c => ({
+            id: c.ch,
+            main: c.ch,
+            emoji: c.emoji,
+            label: `${c.ch} ${c.name}`,
+            speak: `${c.read} ${c.speakName || c.name}`
+          }));
+        }
+        if (mode === "vowels") {
+          return VOWELS.map(v => ({
+            id: v.sym,
+            main: v.sym,
+            emoji: "🔤",
+            label: v.name,
+            speak: `${v.speakName || v.name}`
+          }));
+        }
+        return GUIDED_WORDS.map(w => ({
+          id: w.word,
+          main: w.word,
+          emoji: w.emoji,
+          label: w.word,
+          speak: w.read
+        }));
+      }
+
+      function nextGameQuestion(autoSpeak) {
+        const pool = getGamePool(gameModeSelect.value);
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        gameChoices = shuffled.slice(0, 4);
+        gameTarget = gameChoices[Math.floor(Math.random() * gameChoices.length)];
+        gameAnswered = false;
+        gameFeedbackEl.textContent = "";
+        gameFeedbackEl.style.color = "var(--ink)";
+
+        gameChoicesEl.innerHTML = "";
+        gameChoices.forEach(choice => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "game-choice-btn";
+          btn.innerHTML = `
+            <span class="game-choice-emoji">${choice.emoji}</span>
+            <span class="game-choice-main">${choice.main}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (gameAnswered) return;
+            if (choice.id === gameTarget.id) {
+              gameAnswered = true;
+              btn.classList.add("correct");
+              gameScore += 1;
+              gameStreak += 1;
+              gameScoreEl.textContent = gameScore;
+              gameStreakEl.textContent = gameStreak;
+              playChime("success");
+              addHistory("มินิเกม", choice.label, "ทายเสียงถูกต้อง ⭐", gameTarget.speak);
+              const unlocked = awardStickerPoints(1);
+              if (unlocked) {
+                gameFeedbackEl.textContent = `เก่งมาก! ถูกต้อง 🎉 ได้รับสติกเกอร์ใหม่ "${unlocked.name}" ${unlocked.icon}`;
+              } else {
+                gameFeedbackEl.textContent = `เก่งมาก! คำตอบคือ "${choice.label}" 🎉`;
+              }
+              gameFeedbackEl.style.color = "#059669";
+            } else {
+              btn.classList.add("wrong");
+              gameStreak = 0;
+              gameStreakEl.textContent = gameStreak;
+              playChime("wrong");
+              gameFeedbackEl.textContent = "ยังไม่ใช่น้า ลองฟังเสียงอีกครั้งนะ!";
+              gameFeedbackEl.style.color = "#e11d48";
+            }
+          });
+          gameChoicesEl.appendChild(btn);
+        });
+
+        if (autoSpeak && gameTarget) {
+          speakThai(gameTarget.speak, "มินิเกม: ฟังเสียงโจทย์แล้วทายตัวอักษร");
+        }
+      }
+
+      document.getElementById("gamePlaySoundBtn").addEventListener("click", () => {
+        if (gameTarget) {
+          speakThai(gameTarget.speak, "มินิเกม: ฟังเสียงโจทย์");
+        }
+      });
+
+      document.getElementById("gameNextBtn").addEventListener("click", () => {
+        nextGameQuestion(true);
+      });
+
+      gameModeSelect.addEventListener("change", () => {
+        nextGameQuestion(false);
+      });
+
+      // --- PANEL 7: HISTORY ---
+      const historyContainer = document.getElementById("historyContainer");
+      const statTotal = document.getElementById("statTotal");
+      const statConsonants = document.getElementById("statConsonants");
+      const statVowels = document.getElementById("statVowels");
+      const statSpelling = document.getElementById("statSpelling");
+
+      function renderHistory() {
+        statTotal.textContent = historyLog.length;
+        statConsonants.textContent = historyLog.filter(h => h.category === "พยัญชนะ").length;
+        statVowels.textContent = historyLog.filter(h => h.category === "สระ").length;
+        statSpelling.textContent = historyLog.filter(h => h.category === "สะกดคำ" || h.category === "Flashcards" || h.category === "มินิเกม").length;
+
+        if (historyLog.length === 0) {
+          historyContainer.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:44px; margin-bottom:8px;">📚</div>
+              <h3 style="margin:0 0 6px; color:var(--ink);">ยังไม่มีประวัติการเรียน</h3>
+              <p style="margin:0;">ลองกดฟังเสียงพยัญชนะ สระ สะกดคำ เล่น Flashcards หรือมินิเกม แล้วกลับมาดูความก้าวหน้าได้เลย!</p>
+            </div>
+          `;
+          return;
+        }
+
+        const wrap = document.createElement("div");
+        wrap.className = "table-wrap";
+        const table = document.createElement("table");
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>เวลา</th>
+              <th>หมวดหมู่</th>
+              <th>หัวข้อที่ฝึก</th>
+              <th>รายละเอียด</th>
+              <th>ฟังเสียง</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector("tbody");
+        historyLog.slice(0, 50).forEach(entry => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${entry.time}</td>
+            <td><strong>${entry.category}</strong></td>
+            <td style="font-size:18px; font-weight:800;">${entry.item}</td>
+            <td>${entry.detail}</td>
+            <td></td>
+          `;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline";
+          btn.style.padding = "5px 10px";
+          btn.style.fontSize = "12px";
+          btn.textContent = "ฟังอีกครั้ง";
+          btn.addEventListener("click", () => speakThai(entry.speakText, `ทบทวน: ${entry.item}`));
+          tr.lastElementChild.appendChild(btn);
+          tbody.appendChild(tr);
+        });
+
+        wrap.appendChild(table);
+        historyContainer.innerHTML = "";
+        historyContainer.appendChild(wrap);
+      }
+
+      // Clear history modal
+      const confirmModal = document.getElementById("confirmModal");
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        if (historyLog.length === 0) return;
+        confirmModal.classList.add("open");
+      });
+      document.getElementById("modalCancelBtn").addEventListener("click", () => {
+        confirmModal.classList.remove("open");
+      });
+      document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+        historyLog = [];
+        saveHistory();
+        renderHistory();
+        confirmModal.classList.remove("open");
+      });
+
+      // --- INIT ---
+      renderConsonants();
+      renderVowels();
+      populateMixer();
+      updateBlendPreview();
+      renderGuidedWords();
+      loadDeck("consonants", false);
+      nextGameQuestion(false);
+      renderStickers();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
