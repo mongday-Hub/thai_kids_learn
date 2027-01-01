@@ -1663,39 +1663,95 @@
       }
     }
 
-    /* Final Consonant (มาตราตัวสะกด) Picker */
+    /* Final Consonant (มาตราตัวสะกด) Picker — 2 Tabs per Row */
     .matra-picker-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
       margin-bottom: 14px;
     }
 
     .matra-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 16px;
       border: 2px solid rgba(167, 243, 208, 0.9);
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       font: inherit;
-      font-size: 13px;
-      font-weight: 800;
+      text-align: left;
       color: var(--ink);
       cursor: pointer;
-      transition: transform 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04), var(--glass-highlight);
+      transition: transform 0.15s, background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
     }
 
     .matra-pill:hover {
       transform: translateY(-1px);
       border-color: #10b981;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.14), var(--glass-highlight);
+    }
+
+    .matra-pill .mp-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .matra-pill .mp-chars {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     .matra-pill.active {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       border-color: #047857;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    .matra-pill.active .mp-chars {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .traiyang-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 242, 254, 0.56) 100%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1.5px solid rgba(186, 230, 253, 0.9);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow), var(--glass-highlight);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .traiyang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .traiyang-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .traiyang-item strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
     }
 
     .matra-info-box {
@@ -1813,6 +1869,27 @@
           <button type="button" class="pill-btn" data-filter="mid">อักษรกลาง (9)</button>
           <button type="button" class="pill-btn" data-filter="high">อักษรสูง (11)</button>
           <button type="button" class="pill-btn" data-filter="low">อักษรต่ำ (24)</button>
+        </div>
+      </div>
+
+      <div class="traiyang-box" id="traiyangInfo">
+        <div style="font-weight:800; font-size:15px; color:#0369a1;">ไตรยางศ์ (อักษร 3 หมู่) คือ การแบ่งพยัญชนะไทย 44 ตัวตามระดับเสียงพื้น เพื่อใช้ผันวรรณยุกต์</div>
+        <div class="traiyang-grid">
+          <div class="traiyang-item" data-tgroup="mid">
+            <strong><span class="class-dot dot-mid" style="position:static; display:inline-block;"></span> อักษรกลาง (9 ตัว)</strong>
+            <div style="color:var(--ink); font-weight:700; margin-top:3px;">ก จ ด ต ฎ ฏ บ ป อ</div>
+            <div style="color:var(--muted); font-size:12.5px; margin-top:2px;">พื้นเสียงสามัญ ผันได้ครบ 5 เสียง (หลักจำ: ไก่ จิก เด็ก ตาย บน ปาก โอ่ง)</div>
+          </div>
+          <div class="traiyang-item" data-tgroup="high">
+            <strong><span class="class-dot dot-high" style="position:static; display:inline-block;"></span> อักษรสูง (11 ตัว)</strong>
+            <div style="color:var(--ink); font-weight:700; margin-top:3px;">ข ฃ ฉ ฐ ถ ผ ฝ ศ ษ ส ห</div>
+            <div style="color:var(--muted); font-size:12.5px; margin-top:2px;">พื้นเสียงจัตวา ผันได้ 3 เสียง (หลักจำ: ผี ฝาก ถุง ข้าว สาร ให้ ฉัน)</div>
+          </div>
+          <div class="traiyang-item" data-tgroup="low">
+            <strong><span class="class-dot dot-low" style="position:static; display:inline-block;"></span> อักษรต่ำ (24 ตัว)</strong>
+            <div style="color:var(--ink); font-weight:700; margin-top:3px;">ค ฅ ฆ ง ช ซ ฌ ญ ฑ ฒ ณ ท ธ น พ ฟ ภ ม ย ร ล ว ฬ ฮ</div>
+            <div style="color:var(--muted); font-size:12.5px; margin-top:2px;">พื้นเสียงสามัญ ผันได้ 3 เสียง (แบ่งเป็นอักษรต่ำคู่ 14 ตัว และอักษรต่ำเดี่ยว 10 ตัว)</div>
+          </div>
         </div>
       </div>
 
@@ -2613,6 +2690,72 @@
             { c: "ก", vIdx: 1, f: "ร", emoji: "💼", hint: "การงาน (ไม่ตรงมาตรา)" },
             { c: "ว", vIdx: 1, f: "ฬ", emoji: "🐳", hint: "ปลาวาฬ (ไม่ตรงมาตรา)" }
           ]
+        },
+        {
+          id: "klum_true",
+          name: "คำควบกล้ำแท้",
+          short: "ควบกล้ำแท้ (ร ล ว)",
+          desc: "พยัญชนะต้น 2 ตัวควบ ร ล ว ออกเสียงพร้อมกัน เช่น กร คร ตร ปร พร กล ปล ผล กว ขว คว",
+          finals: [],
+          words: [
+            { c: "ปล", cRead: "ปอ ลอ", vIdx: 1, f: "", emoji: "🐟", hint: "ปลาว่ายน้ำ (ควบ ล)" },
+            { c: "คร", cRead: "คอ รอ", vIdx: 7, f: "", emoji: "👩‍🏫", hint: "คุณครู (ควบ ร)" },
+            { c: "กว", cRead: "กอ วอ", vIdx: 1, f: "ง", emoji: "🦌", hint: "กวางป่า (ควบ ว)" },
+            { c: "คว", cRead: "คอ วอ", vIdx: 1, f: "ย", emoji: "🐃", hint: "ควายไทย (ควบ ว)" },
+            { c: "ขว", cRead: "ขอ วอ", vIdx: 1, f: "น", emoji: "🪓", hint: "ขวาน (ควบ ว)" },
+            { c: "กล", cRead: "กอ ลอ", vIdx: 15, f: "ง", emoji: "🥁", hint: "ตีกลอง (ควบ ล)" },
+            { c: "พร", cRead: "พอ รอ", vIdx: 0, f: "", emoji: "🙏", hint: "ไหว้พระ (ควบ ร)" },
+            { c: "กร", cRead: "กอ รอ", vIdx: 1, f: "บ", emoji: "🙇", hint: "กราบไหว้ (ควบ ร)" },
+            { c: "พร", cRead: "พอ รอ", vIdx: 2, f: "ก", emoji: "🌶️", hint: "พริกเผ็ด (ควบ ร)" },
+            { c: "ปร", cRead: "ปอ รอ", vIdx: 11, f: "ง", emoji: "🪥", hint: "แปรงฟัน (ควบ ร)" },
+            { c: "ตร", cRead: "ตอ รอ", vIdx: 12, f: "ง", emoji: "⬆️", hint: "เดินตรง (ควบ ร)" },
+            { c: "กร", cRead: "กอ รอ", vIdx: 12, f: "ง", emoji: "🐦", hint: "กรงนก (ควบ ร)" },
+            { c: "คร", cRead: "คอ รอ", vIdx: 12, f: "บ", emoji: "✅", hint: "ครบถ้วน (ควบ ร)" },
+            { c: "คล", cRead: "คอ ลอ", vIdx: 15, f: "ง", emoji: "🛶", hint: "ลำคลอง (ควบ ล)" },
+            { c: "กล", cRead: "กอ ลอ", vIdx: 12, f: "ม", emoji: "⚽", hint: "วงกลม (ควบ ล)" },
+            { c: "ปล", cRead: "ปอ ลอ", vIdx: 6, f: "ก", emoji: "⏰", hint: "ปลุกตื่น (ควบ ล)" },
+            { c: "ผล", cRead: "ผอ ลอ", vIdx: 11, f: "", emoji: "🩹", hint: "แผลถลอก (ควบ ล)" },
+            { c: "กล", cRead: "กอ ลอ", vIdx: 23, f: "ย", wordOverride: "กล้วย", emoji: "🍌", hint: "กล้วยหอม (ควบ ล)" },
+            { c: "กว", cRead: "กอ วอ", vIdx: 1, f: "ด", emoji: "🧹", hint: "กวาดบ้าน (ควบ ว)" },
+            { c: "ขว", cRead: "ขอ วอ", vIdx: 1, f: "", emoji: "👉", hint: "มือขวา (ควบ ว)" },
+            { c: "คว", cRead: "คอ วอ", vIdx: 0, f: "น", emoji: "💨", hint: "ควันไฟ (ควบ ว)" },
+            { c: "ขว", cRead: "ขอ วอ", vIdx: 11, f: "น", emoji: "🧥", hint: "แขวนเสื้อ (ควบ ว)" },
+            { c: "คร", cRead: "คอ รอ", vIdx: 23, f: "", emoji: "🍳", hint: "ห้องครัว (ควบ ร)" },
+            { c: "กร", cRead: "กอ รอ", vIdx: 6, f: "ง", emoji: "🏙️", hint: "กรุงเทพ (ควบ ร)" },
+            { c: "ปร", cRead: "ปอ รอ", vIdx: 6, f: "ง", emoji: "🍲", hint: "ปรุงอาหาร (ควบ ร)" },
+            { c: "กล", cRead: "กอ ลอ", vIdx: 6, f: "ม", wordOverride: "กลุ่ม", emoji: "👥", hint: "กลุ่มเพื่อน (ควบ ล)" },
+            { c: "คล", cRead: "คอ ลอ", vIdx: 5, f: "น", wordOverride: "คลื่น", emoji: "🌊", hint: "คลื่นทะเล (ควบ ล)" },
+            { c: "ปล", cRead: "ปอ ลอ", vIdx: 9, f: "", emoji: "🛏️", hint: "เปลญวน (ควบ ล)" },
+            { c: "พล", cRead: "พอ ลอ", vIdx: 15, f: "ย", emoji: "💎", hint: "พลอยสีสวย (ควบ ล)" },
+            { c: "กว", cRead: "กอ วอ", vIdx: 0, f: "ก", emoji: "👋", hint: "กวักมือ (ควบ ว)" }
+          ]
+        },
+        {
+          id: "klum_false",
+          name: "คำควบกล้ำไม่แท้",
+          short: "ควบกล้ำไม่แท้ (ทร จร สร)",
+          desc: "ออกเสียงตัวหน้าตัวเดียว (จร ศร สร) หรือ ทร ออกเสียงเป็น ซ",
+          finals: [],
+          words: [
+            { c: "ทร", cRead: "ซอ", vIdx: 1, f: "ย", emoji: "🏖️", hint: "หาดทราย (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 1, f: "บ", emoji: "💡", hint: "รับทราบ (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 12, f: "ง", emoji: "💇", hint: "ทรงผม (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 26, f: "", emoji: "🌳", hint: "ต้นไทร (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 6, f: "ด", emoji: "🏚️", hint: "ทรุดตัว (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 11, f: "ก", emoji: "↔️", hint: "แทรกแถว (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 0, f: "พ", wordOverride: "ทรัพย์", emoji: "💰", hint: "ทรัพย์สิน (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 23, f: "ง", emoji: "🫀", hint: "ทรวงอก (ทร→ซ)" },
+            { c: "ทร", cRead: "ซอ", vIdx: 1, f: "ม", emoji: "🌿", hint: "ทรามวัย (ทร→ซ)" },
+            { c: "จร", cRead: "จอ", vIdx: 2, f: "ง", emoji: "✅", hint: "ความจริง (ไม่ออก ร)" },
+            { c: "สร", cRead: "สอ", vIdx: 1, f: "ง", wordOverride: "สร้าง", emoji: "🏗️", hint: "สร้างบ้าน (ไม่ออก ร)" },
+            { c: "สร", cRead: "สอ", vIdx: 15, f: "ย", wordOverride: "สร้อย", emoji: "📿", hint: "สร้อยคอ (ไม่ออก ร)" },
+            { c: "ศร", cRead: "สอ", vIdx: 27, f: "", wordOverride: "เศร้า", emoji: "😢", hint: "เศร้าใจ (ไม่ออก ร)" },
+            { c: "สร", cRead: "สอ", vIdx: 0, f: "", wordOverride: "สระ", emoji: "🏊", hint: "สระน้ำ (ไม่ออก ร)" },
+            { c: "สร", cRead: "สอ", vIdx: 8, f: "จ", wordOverride: "เสร็จ", emoji: "🎯", hint: "ทำเสร็จแล้ว (ไม่ออก ร)" },
+            { c: "ศร", cRead: "สอ", vIdx: 3, f: "", emoji: "🌟", hint: "ศักดิ์ศรี (ไม่ออก ร)" },
+            { c: "สร", cRead: "สอ", vIdx: 17, f: "ม", wordOverride: "เสริม", emoji: "➕", hint: "เสริมสร้าง (ไม่ออก ร)" },
+            { c: "ซร", cRead: "ซอ", vIdx: 26, f: "", wordOverride: "ไซร้", emoji: "✨", hint: "ไซร้ (ไม่ออก ร)" }
+          ]
         }
       ];
 
@@ -3145,12 +3288,34 @@
         return cChar + vObj.form + f;
       }
 
+      const CLUSTER_READ = {
+        "กร": "กอ รอ", "คร": "คอ รอ", "ตร": "ตอ รอ", "ปร": "ปอ รอ", "พร": "พอ รอ",
+        "กล": "กอ ลอ", "คล": "คอ ลอ", "ปล": "ปอ ลอ", "ผล": "ผอ ลอ", "พล": "พอ ลอ",
+        "กว": "กอ วอ", "ขว": "ขอ วอ", "คว": "คอ วอ",
+        "จร": "จอ", "ทร": "ซอ", "สร": "สอ", "ศร": "สอ"
+      };
+
+      function getInitialObj(cChar, cReadOverride) {
+        if (CLUSTER_READ[cChar]) {
+          return { ch: cChar, read: cReadOverride || CLUSTER_READ[cChar] };
+        }
+        const found = CONSONANTS.find(c => c.ch === cChar);
+        return found ? { ch: found.ch, read: cReadOverride || found.read } : { ch: cChar, read: cReadOverride || (cChar + "อ") };
+      }
+
       function populateMixer() {
         const mixerConsonants = CONSONANTS.filter(c => !"ฃฅ".includes(c.ch));
         mixerConsonants.forEach(c => {
           const opt = document.createElement("option");
           opt.value = c.ch;
           opt.textContent = `${c.ch} (${c.read})`;
+          mixConsonant.appendChild(opt);
+        });
+
+        Object.keys(CLUSTER_READ).forEach(cl => {
+          const opt = document.createElement("option");
+          opt.value = cl;
+          opt.textContent = `${cl} (${CLUSTER_READ[cl]}) — ควบกล้ำ`;
           mixConsonant.appendChild(opt);
         });
 
@@ -3182,13 +3347,30 @@
         renderSpellingVowelPicker();
       }
 
+      const MATRA_CHARS_DETAIL = {
+        koka: "ไม่มีตัวสะกด (ประสมพยัญชนะ + สระ)",
+        kong: "ตัวสะกด: ง",
+        kom: "ตัวสะกด: ม",
+        koei: "ตัวสะกด: ย",
+        koew: "ตัวสะกด: ว",
+        kok: "ตัวสะกด: ก, ข, ค, ฆ",
+        kod: "ตัวสะกด: ด, จ, ช, ซ, ฎ, ฏ, ฐ, ฑ, ฒ, ต, ถ, ท, ธ, ศ, ษ, ส",
+        kob: "ตัวสะกด: บ, ป, พ, ฟ, ภ",
+        kon: "ตัวสะกด: น, ณ, ญ, ร, ล, ฬ",
+        klum_true: "ควบ ร ล ว: กร, ขร, คร, ตร, ปร, พร, กล, ขล, คล, ปล, ผล, พล, กว, ขว, คว",
+        klum_false: "ออกเสียงตัวหน้า/ซ: จร, ซร, ศร, สร, ทร (ออกเสียง ซ)"
+      };
+
       function renderMatraPicker() {
         matraPicker.innerHTML = "";
         MATRA_DATA.forEach(m => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "matra-pill" + (m.id === spellingMatraId ? " active" : "");
-          btn.textContent = m.short;
+          btn.innerHTML = `
+            <span class="mp-title">${m.name}</span>
+            <span class="mp-chars">${MATRA_CHARS_DETAIL[m.id] || m.desc}</span>
+          `;
           btn.addEventListener("click", () => {
             spellingMatraId = m.id;
             playChime("pop");
@@ -3244,13 +3426,13 @@
         });
       }
 
-      function updateBlendPreview() {
+      function updateBlendPreview(wordOverride, cReadOverride) {
         const cChar = mixConsonant.value;
-        const cObj = CONSONANTS.find(c => c.ch === cChar) || CONSONANTS[0];
+        const cObj = getInitialObj(cChar, cReadOverride);
         const vObj = VOWELS[parseInt(mixVowel.value, 10)] || VOWELS[0];
         const fChar = mixFinal.value || "";
         const fObj = fChar ? (CONSONANTS.find(c => c.ch === fChar) || { ch: fChar, read: fChar + "อ" }) : null;
-        const combined = combineThaiWord(cObj.ch, vObj, fChar);
+        const combined = wordOverride || combineThaiWord(cObj.ch, vObj, fChar);
 
         stageCText.textContent = cObj.ch;
         stageCRead.textContent = cObj.read;
@@ -3356,12 +3538,15 @@
           spellingExamplesTitle.textContent = `ตัวอย่างคำ${matra.name} (${matra.words.length} คำ)`;
 
           matra.words.forEach(item => {
-            const cObj = CONSONANTS.find(c => c.ch === item.c) || CONSONANTS[0];
+            const cObj = getInitialObj(item.c, item.cRead);
             const vObj = VOWELS[item.vIdx] || VOWELS[0];
-            const fObj = CONSONANTS.find(c => c.ch === item.f) || { ch: item.f, read: item.f + "อ" };
-            const word = combineThaiWord(cObj.ch, vObj, fObj.ch);
-            const readText = `${cObj.read} ${vObj.sound} ${fObj.read} ${word}`;
-            const isSel = mixConsonant.value === item.c && parseInt(mixVowel.value, 10) === item.vIdx && mixFinal.value === item.f;
+            const fChar = item.f || "";
+            const fObj = fChar ? (CONSONANTS.find(c => c.ch === fChar) || { ch: fChar, read: fChar + "อ" }) : null;
+            const word = item.wordOverride || combineThaiWord(cObj.ch, vObj, fChar);
+            const readText = fObj
+              ? `${cObj.read} ${vObj.sound} ${fObj.read} ${word}`
+              : `${cObj.read} ${vObj.sound} ${word}`;
+            const isSel = mixConsonant.value === item.c && parseInt(mixVowel.value, 10) === item.vIdx && mixFinal.value === fChar;
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "word-chip" + (isSel ? " active-word" : "");
@@ -3374,9 +3559,9 @@
             btn.addEventListener("click", () => {
               mixConsonant.value = item.c;
               mixVowel.value = String(item.vIdx);
-              mixFinal.value = item.f;
+              mixFinal.value = fChar;
               renderGuidedWords();
-              const { cObj: selC, vObj: selV, fObj: selF, combined } = updateBlendPreview();
+              const { cObj: selC, vObj: selV, fObj: selF, combined } = updateBlendPreview(item.wordOverride, item.cRead);
               animateAndSpeakBlend(selC, selV, selF, combined);
             });
             guidedWordGrid.appendChild(btn);
